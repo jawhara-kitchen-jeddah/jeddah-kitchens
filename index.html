@@ -24,9 +24,9 @@
       --teal-950: #083344;
       --teal-900: #0f4c5c;
       --teal-800: #115e59;
-      --teal-50: #f0fdfa;
-      --copper-700: #9a3412;
-      --copper-600: #b45309;
+      --navy-950: #172554;
+      --navy-900: #1e3a8a;
+      --navy-800: #1e40af;
       --gold-400: #facc15;
       --gold-300: #fde047;
       --call-blue: #0284c7;
@@ -91,39 +91,68 @@
       padding: 14px 14px 20px;
     }
 
-    /* مربع العرض الخاص المدمج بإطار ذهبي متقطع */
+    /* مربع العرض الخاص باللون الأزرق الكحلي الملكي مع العداد المدمج */
     .promo-box {
-      background: linear-gradient(135deg, var(--copper-600) 0%, var(--copper-700) 100%);
+      background: linear-gradient(145deg, var(--navy-900) 0%, var(--navy-950) 100%);
       color: #ffffff;
       border: 2.5px dashed var(--gold-300);
       border-radius: 16px;
-      padding: 18px 14px;
+      padding: 17px 14px 16px;
       text-align: center;
       margin-bottom: 13px;
-      box-shadow: 0 6px 18px rgba(154, 52, 18, 0.18);
+      box-shadow: 0 6px 18px rgba(30, 58, 138, 0.18);
     }
     .promo-line-1 {
-      font-size: 1.06rem;
+      font-size: 1.05rem;
       font-weight: 900;
       line-height: 1.6;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
     .promo-line-1 span {
       color: var(--gold-300);
       font-size: 1.16rem;
     }
     .promo-line-2 {
-      font-size: 1.02rem;
+      font-size: 1rem;
       font-weight: 900;
       color: var(--gold-300);
-      line-height: 1.65;
+      line-height: 1.6;
+      margin-bottom: 12px;
     }
     .promo-line-2 small {
       display: block;
-      color: #ffffff;
-      font-size: 0.94rem;
+      color: #e2e8f0;
+      font-size: 0.9rem;
       font-weight: 800;
       margin-top: 2px;
+    }
+
+    /* عداد الوقت والتاريخ داخل مربع العرض */
+    .cd-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      max-width: 350px;
+      margin: 0 auto;
+    }
+    .cd-cell {
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(253, 224, 71, 0.38);
+      border-bottom: 2.5px solid var(--gold-400);
+      border-radius: 10px;
+      padding: 7px 4px;
+    }
+    .cd-cell span {
+      display: block;
+      font-size: 1.16rem;
+      font-weight: 900;
+      color: var(--gold-300);
+      line-height: 1.15;
+    }
+    .cd-cell small {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #f1f5f9;
     }
 
     /* أزرار الاتصال والواتساب العريضة المتراصة */
@@ -241,36 +270,37 @@
     .srv-item a {
       font-size: 0.83rem;
       font-weight: 900;
-      color: var(--copper-700);
+      color: var(--navy-800);
     }
 
-    /* التعليقات في حلقة دائرية بلا نهاية */
-    .marquee {
-      overflow: hidden;
+    /* التعليقات في حلقة دائرية لا نهائية مع إمكانية السحب بالإصبع يمينا ويسارا */
+    .rev-viewport {
+      direction: ltr;
+      overflow-x: auto;
       width: 100%;
-      padding: 2px 0;
+      padding: 2px 0 6px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      -webkit-overflow-scrolling: touch;
+      cursor: grab;
+    }
+    .rev-viewport::-webkit-scrollbar {
+      display: none;
     }
     .rev-track {
       display: flex;
       gap: 12px;
       width: max-content;
-      animation: loopRev 52s linear infinite;
-    }
-    .marquee:hover .rev-track,
-    .marquee:active .rev-track {
-      animation-play-state: paused;
-    }
-    @keyframes loopRev {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(50%); }
     }
     .rev-card {
+      direction: rtl;
       width: 268px;
       background: var(--bg);
       border: 1px solid var(--line);
       border-radius: 13px;
       padding: 13px;
       flex-shrink: 0;
+      user-select: none;
     }
     .rev-head {
       display: flex;
@@ -428,7 +458,7 @@
       border: 2px solid var(--teal-900);
     }
     .modal-card h4 { color: var(--teal-900); font-size: 1.08rem; font-weight: 900; margin-bottom: 6px; }
-    .big-num { font-size: 2.3rem; font-weight: 900; color: var(--copper-700); margin: 8px 0; }
+    .big-num { font-size: 2.3rem; font-weight: 900; color: var(--navy-900); margin: 8px 0; }
     .st-box {
       background: var(--bg);
       padding: 9px;
@@ -449,12 +479,18 @@
   </header>
 
   <main class="wrap">
-    <!-- مربع العرض الخاص المدمج والهادئ -->
+    <!-- مربع العرض الخاص باللون الأزرق الكحلي الملكي مع عداد الوقت والتاريخ -->
     <section class="promo-box" id="offer">
       <div class="promo-line-1">عرض خاص <span>خصم 37%</span> على صيانة وتعديل دواليب المطابخ بجدة</div>
       <div class="promo-line-2">
         احجز قبل نهاية يوم الاثنين <span id="nextMonDate"></span>
         <small>واحتفظ بالخصم حتى لو كان التنفيذ لاحقاً</small>
+      </div>
+      <div class="cd-row">
+        <div class="cd-cell"><span id="cdD">00</span><small>يوم</small></div>
+        <div class="cd-cell"><span id="cdH">00</span><small>ساعة</small></div>
+        <div class="cd-cell"><span id="cdM">00</span><small>دقيقة</small></div>
+        <div class="cd-cell"><span id="cdS">00</span><small>ثانية</small></div>
       </div>
     </section>
 
@@ -509,10 +545,10 @@
       </div>
     </section>
 
-    <!-- آراء العملاء -->
+    <!-- آراء العملاء في حلقة دائرية لا نهائية قابلة للسحب بالإصبع يمينا ويسارا -->
     <section class="card-sec" id="reviews">
       <h2 class="sec-title">آراء عملائنا في جدة</h2>
-      <div class="marquee">
+      <div class="rev-viewport" id="revViewport">
         <div class="rev-track" id="revTrack"></div>
       </div>
     </section>
@@ -602,22 +638,29 @@
       b.onclick = function() { b.parentElement.classList.toggle('open'); };
     });
 
-    // حساب تاريخ يوم الاثنين القادم تلقائيا وتحديثه كل ليلة اثنين الساعة 12 منتصف الليل بتوقيت السعودية
-    function updateMondayDate() {
+    // حساب تاريخ يوم الاثنين القادم والعداد التنازلي المتجدد كل ليلة اثنين الساعة 12 منتصف الليل بتوقيت السعودية
+    function updateOfferTimer() {
       var off = 3 * 3600000;
       var now = new Date(Date.now() + off);
       var d = now.getUTCDay();
       var add = (d === 1) ? 7 : ((8 - d) % 7);
-      var mon = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + add));
+      var mon = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + add, 0, 0, 0));
       var y = mon.getUTCFullYear();
       var m = String(mon.getUTCMonth() + 1).padStart(2, '0');
       var day = String(mon.getUTCDate()).padStart(2, '0');
       document.getElementById('nextMonDate').textContent = y + '/' + m + '/' + day;
-    }
-    updateMondayDate();
-    setInterval(updateMondayDate, 60000);
 
-    // 15 تعليق طبيعي بدون أحياء مع صور رجال طبيعيين وصور ورود وأزهار للأسماء النسائية في حلقة دائرية بلا نهاية
+      var tgt = mon.getTime() - off;
+      var diff = Math.max(0, tgt - Date.now());
+      document.getElementById('cdD').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+      document.getElementById('cdH').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+      document.getElementById('cdM').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+      document.getElementById('cdS').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+    }
+    updateOfferTimer();
+    setInterval(updateOfferTimer, 1000);
+
+    // 15 تعليق طبيعي بدون أحياء مع صور رجال طبيعيين وصور ورود وأزهار للأسماء النسائية
     var flower1 = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#ecfdf5"/><circle cx="50" cy="30" r="16" fill="#f43f5e"/><circle cx="70" cy="46" r="16" fill="#fb7185"/><circle cx="62" cy="68" r="16" fill="#e11d48"/><circle cx="38" cy="68" r="16" fill="#fb7185"/><circle cx="30" cy="46" r="16" fill="#f43f5e"/><circle cx="50" cy="50" r="12" fill="#f59e0b"/></svg>');
     var flower2 = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#fffbeb"/><circle cx="50" cy="28" r="15" fill="#d97706"/><circle cx="71" cy="45" r="15" fill="#f59e0b"/><circle cx="63" cy="69" r="15" fill="#fbbf24"/><circle cx="37" cy="69" r="15" fill="#f59e0b"/><circle cx="29" cy="45" r="15" fill="#d97706"/><circle cx="50" cy="50" r="11" fill="#064e3b"/></svg>');
     var flower3 = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#fdf2f8"/><circle cx="50" cy="29" r="16" fill="#db2777"/><circle cx="70" cy="46" r="16" fill="#f472b6"/><circle cx="62" cy="68" r="16" fill="#be185d"/><circle cx="38" cy="68" r="16" fill="#f472b6"/><circle cx="30" cy="46" r="16" fill="#db2777"/><circle cx="50" cy="50" r="11" fill="#fde047"/></svg>');
@@ -641,8 +684,11 @@
       { n: "أبو نايف الدوسري", img: "https://randomuser.me/api/portraits/men/41.jpg", t: "تعامل راقي وشغل متقن في تغيير رخام المطبخ وحوض الغسيل وصيانة المفصلات يستحقون كل التقدير" }
     ];
 
+    // حلقة دائرية لا نهائية تدور باستمرار وتسمح بالسحب بالإصبع يمينا ويسارا في أي لحظة
+    var revViewport = document.getElementById('revViewport');
     var revTrack = document.getElementById('revTrack');
-    reviews.concat(reviews).forEach(function(r) {
+    var tripleReviews = reviews.concat(reviews).concat(reviews);
+    tripleReviews.forEach(function(r) {
       var el = document.createElement('div');
       el.className = 'rev-card';
       el.innerHTML =
@@ -653,6 +699,51 @@
         '<p class="rev-txt">' + r.t + '</p>';
       revTrack.appendChild(el);
     });
+
+    var userInteracting = false;
+    var resumeTimer = null;
+
+    function wrapInfiniteScroll() {
+      var unit = revTrack.scrollWidth / 3;
+      if (unit <= 0) return;
+      if (revViewport.scrollLeft <= 4) {
+        revViewport.scrollLeft += unit;
+      } else if (revViewport.scrollLeft >= unit * 2 - 4) {
+        revViewport.scrollLeft -= unit;
+      }
+    }
+
+    setTimeout(function() {
+      var unit = revTrack.scrollWidth / 3;
+      if (unit > 0) revViewport.scrollLeft = unit;
+    }, 100);
+
+    revViewport.addEventListener('scroll', wrapInfiniteScroll, { passive: true });
+    revViewport.addEventListener('touchstart', function() {
+      userInteracting = true;
+      clearTimeout(resumeTimer);
+    }, { passive: true });
+    revViewport.addEventListener('touchend', function() {
+      clearTimeout(resumeTimer);
+      resumeTimer = setTimeout(function() { userInteracting = false; }, 1200);
+    }, { passive: true });
+    revViewport.addEventListener('pointerdown', function() {
+      userInteracting = true;
+      clearTimeout(resumeTimer);
+    });
+    revViewport.addEventListener('pointerup', function() {
+      clearTimeout(resumeTimer);
+      resumeTimer = setTimeout(function() { userInteracting = false; }, 1200);
+    });
+
+    function autoLoopReviews() {
+      if (!userInteracting) {
+        revViewport.scrollLeft += 0.65;
+        wrapInfiniteScroll();
+      }
+      requestAnimationFrame(autoLoopReviews);
+    }
+    requestAnimationFrame(autoLoopReviews);
 
     // سحب صور الأعمال تلقائيا من المستودع
     (function() {
