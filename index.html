@@ -6,7 +6,7 @@
   <title>جوهرة جدة لصيانة وتعديل دواليب المطابخ في جدة | خصم 37%</title>
   <meta name="description" content="فني متخصص في صيانة وتعديل دواليب المطابخ الألمنيوم والخشب في جدة وتبديل المفصلات الهيدروليك والبستم وسحابات الأدراج وقص مكان غسالة الصحون وتغيير الرخام والأحواض احجز خصم 37% عبر واتساب 0543782319">
   <meta name="keywords" content="صيانة دواليب مطابخ بجدة, فني صيانة مطابخ بجدة, تعديل ابواب المطبخ الساقطة, تغيير مفصلات هيدروليك, تغيير مفصلات بستم, تغيير سحابات ادراج المطبخ, قص مكان غسالة الصحون جدة, جوهرة جدة">
-  <meta name="theme-color" content="#064e3b">
+  <meta name="theme-color" content="#0f4c5c">
   <script>
     (function() {
       if (localStorage.getItem('jj_kitchen_exclude') === '1') return;
@@ -21,22 +21,22 @@
   </script>
   <style>
     :root {
-      --em-950: #022c22;
-      --em-900: #064e3b;
-      --em-800: #065f46;
-      --em-700: #047857;
-      --em-50: #ecfdf5;
-      --gd-700: #b45309;
-      --gd-600: #d97706;
-      --gd-500: #f59e0b;
-      --gd-100: #fef3c7;
-      --gd-50: #fffbeb;
-      --wa: #16a34a;
-      --bg: #faf8f5;
+      --teal-950: #083344;
+      --teal-900: #0f4c5c;
+      --teal-800: #115e59;
+      --teal-50: #f0fdfa;
+      --copper-700: #9a3412;
+      --copper-600: #b45309;
+      --gold-400: #facc15;
+      --gold-300: #fde047;
+      --call-blue: #0284c7;
+      --call-dark: #0369a1;
+      --wa-green: #16a34a;
+      --bg: #f4f6f8;
       --card: #ffffff;
-      --line: #e7e2d8;
-      --txt: #1c1917;
-      --mut: #57534e;
+      --line: #e2e8f0;
+      --txt: #1e293b;
+      --mut: #475569;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
@@ -44,251 +44,147 @@
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
       background: var(--bg);
       color: var(--txt);
-      line-height: 1.7;
+      line-height: 1.65;
       padding-bottom: 112px;
       overflow-x: hidden;
     }
     a { text-decoration: none; color: inherit; }
 
-    /* المربع الأول شريط البسملة */
+    /* شريط البسملة العلوي */
     .basmala {
-      background: linear-gradient(90deg, var(--em-950), var(--em-900), var(--em-950));
+      background: var(--teal-950);
       color: #ffffff;
       text-align: center;
-      padding: 9px 12px;
-      font-size: 0.96rem;
+      padding: 6px 10px;
+      font-size: 0.9rem;
       font-weight: 800;
-      border-bottom: 1px solid rgba(245, 158, 11, 0.35);
+      border-bottom: 1px solid rgba(250, 204, 21, 0.25);
     }
 
-    /* المربع الثاني اسم الموقع */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 900;
-      background: #ffffff;
-      border-bottom: 2px solid rgba(245, 158, 11, 0.45);
-      box-shadow: 0 3px 12px rgba(6, 78, 59, 0.06);
-    }
-    .hdr-in {
-      max-width: 1020px;
-      margin: 0 auto;
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
+    /* رأس الصفحة الهادئ */
+    .top-banner {
+      background: linear-gradient(180deg, var(--teal-900) 0%, var(--teal-800) 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 16px 14px 18px;
+      box-shadow: 0 3px 10px rgba(15, 76, 92, 0.14);
       cursor: pointer;
       user-select: none;
     }
-    .logo-box {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--em-900), var(--em-700));
-      color: var(--gd-100);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .top-banner h1 {
+      font-size: 1.32rem;
       font-weight: 900;
-      font-size: 1.2rem;
-      border: 2px solid var(--gd-500);
+      margin-bottom: 5px;
+      letter-spacing: 0.2px;
     }
-    .brand h1 { font-size: 1.12rem; font-weight: 900; color: var(--em-900); line-height: 1.2; }
-    .brand span { display: block; font-size: 0.76rem; font-weight: 700; color: var(--gd-700); }
-    .menu-btn {
-      background: var(--em-50);
-      color: var(--em-900);
-      border: 1px solid #a7f3d0;
-      padding: 8px 14px;
-      border-radius: 10px;
-      font-weight: 800;
-      font-size: 0.85rem;
-      cursor: pointer;
-    }
-    nav {
-      display: none;
-      padding: 12px 16px;
-      border-top: 1px solid var(--line);
-      background: #ffffff;
-    }
-    nav.open {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
-    nav a {
-      background: var(--bg);
-      padding: 9px;
-      border-radius: 10px;
-      text-align: center;
-      font-size: 0.85rem;
-      font-weight: 800;
-      color: var(--em-900);
-      border: 1px solid var(--line);
+    .top-banner p {
+      font-size: 0.86rem;
+      color: #e2e8f0;
+      font-weight: 600;
+      max-width: 520px;
+      margin: 0 auto;
     }
 
     .wrap {
-      max-width: 1020px;
+      max-width: 680px;
       margin: 0 auto;
-      padding: 18px 16px;
+      padding: 14px 14px 20px;
     }
 
-    /* مربع العرض الخاص المميز في الواجهة */
-    .offer-hero {
-      background: linear-gradient(145deg, var(--em-950) 0%, var(--em-900) 60%, var(--em-800) 100%);
+    /* مربع العرض الخاص المدمج بإطار ذهبي متقطع */
+    .promo-box {
+      background: linear-gradient(135deg, var(--copper-600) 0%, var(--copper-700) 100%);
       color: #ffffff;
-      border: 2.5px solid var(--gd-500);
-      border-radius: 22px;
-      padding: 24px 18px;
-      margin-bottom: 26px;
+      border: 2.5px dashed var(--gold-300);
+      border-radius: 16px;
+      padding: 18px 14px;
       text-align: center;
-      box-shadow: 0 12px 28px rgba(6, 78, 59, 0.18);
+      margin-bottom: 13px;
+      box-shadow: 0 6px 18px rgba(154, 52, 18, 0.18);
     }
-    .offer-pill {
-      display: inline-block;
-      background: linear-gradient(135deg, var(--gd-500), var(--gd-600));
-      color: #1c1917;
-      padding: 5px 16px;
-      border-radius: 99px;
-      font-size: 0.86rem;
+    .promo-line-1 {
+      font-size: 1.06rem;
       font-weight: 900;
-      margin-bottom: 12px;
+      line-height: 1.6;
+      margin-bottom: 6px;
     }
-    .offer-hero h2 {
-      font-size: 1.42rem;
+    .promo-line-1 span {
+      color: var(--gold-300);
+      font-size: 1.16rem;
+    }
+    .promo-line-2 {
+      font-size: 1.02rem;
       font-weight: 900;
-      color: #ffffff;
-      margin-bottom: 10px;
-      line-height: 1.45;
+      color: var(--gold-300);
+      line-height: 1.65;
     }
-    .offer-hero h2 b {
-      background: var(--gd-100);
-      color: var(--em-950);
-      padding: 2px 12px;
-      border-radius: 10px;
-      font-size: 1.46rem;
-    }
-    .offer-hero p {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: #fef3c7;
-      margin-bottom: 18px;
-      line-height: 1.75;
-    }
-    .cd-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      max-width: 390px;
-      margin: 0 auto 18px;
-    }
-    .cd-box {
-      background: rgba(255, 255, 255, 0.1);
-      color: #ffffff;
-      border-radius: 12px;
-      padding: 10px 4px;
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      border-bottom: 3px solid var(--gd-500);
-    }
-    .cd-box span {
+    .promo-line-2 small {
       display: block;
-      font-size: 1.28rem;
-      font-weight: 900;
-      color: #fde68a;
-      line-height: 1.15;
+      color: #ffffff;
+      font-size: 0.94rem;
+      font-weight: 800;
+      margin-top: 2px;
     }
-    .cd-box small {
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: #e7e5e4;
-    }
-    .cta-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+
+    /* أزرار الاتصال والواتساب العريضة المتراصة */
+    .stack-btns {
+      display: flex;
+      flex-direction: column;
       gap: 10px;
+      margin-bottom: 18px;
     }
-    .btn {
+    .btn-full {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
-      padding: 13px 12px;
+      width: 100%;
+      padding: 14px 16px;
       border-radius: 12px;
+      font-size: 1.02rem;
       font-weight: 900;
-      font-size: 0.92rem;
-      border: none;
-      cursor: pointer;
-    }
-    .btn-wa {
-      background: var(--wa);
       color: #ffffff;
-      box-shadow: 0 4px 14px rgba(22, 163, 74, 0.3);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      transition: transform 0.15s ease;
     }
-    .btn-call {
-      background: linear-gradient(135deg, var(--gd-500), var(--gd-700));
-      color: #ffffff;
+    .btn-full:active { transform: scale(0.99); }
+    .btn-call-main {
+      background: linear-gradient(135deg, var(--call-blue), var(--call-dark));
+    }
+    .btn-wa-main {
+      background: var(--wa-green);
     }
 
-    /* عناوين الأقسام */
-    .sec-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
+    /* بطاقات الأقسام البيضاء النظيفة */
+    .card-sec {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px 14px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
     .sec-title {
-      font-size: 1.18rem;
+      font-size: 1.12rem;
       font-weight: 900;
-      color: var(--em-900);
+      color: var(--txt);
       padding-right: 11px;
-      border-right: 4px solid var(--gd-600);
+      border-right: 4px solid var(--call-blue);
+      margin-bottom: 14px;
+      line-height: 1.45;
     }
-
-    /* شبكة الخدمات */
-    .srv-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-      margin-bottom: 26px;
-    }
-    @media (min-width: 680px) {
-      .srv-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    .srv {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-right: 4px solid var(--em-800);
-      border-radius: 14px;
-      padding: 16px;
-    }
-    .srv h4 { font-size: 1rem; font-weight: 900; color: var(--em-900); margin-bottom: 6px; }
-    .srv p { font-size: 0.87rem; color: var(--mut); margin-bottom: 10px; }
-    .srv a { font-size: 0.84rem; font-weight: 900; color: var(--gd-700); }
 
     /* معرض الصور */
-    .gal-box {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 16px 14px;
-      margin-bottom: 26px;
-    }
     .gal-track {
       display: flex;
-      gap: 12px;
+      gap: 11px;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
-      padding-bottom: 6px;
+      padding-bottom: 4px;
     }
     .gal-item {
-      flex: 0 0 220px;
-      height: 200px;
-      border-radius: 13px;
+      flex: 0 0 230px;
+      height: 195px;
+      border-radius: 12px;
       overflow: hidden;
       scroll-snap-align: start;
       border: 1px solid var(--line);
@@ -300,7 +196,7 @@
       position: absolute;
       bottom: 8px;
       right: 8px;
-      background: rgba(6, 78, 59, 0.9);
+      background: rgba(15, 76, 92, 0.9);
       color: #ffffff;
       font-size: 0.72rem;
       font-weight: 800;
@@ -310,24 +206,53 @@
     .gal-empty {
       width: 100%;
       text-align: center;
-      padding: 22px;
+      padding: 20px;
       background: var(--bg);
-      border-radius: 12px;
+      border-radius: 11px;
       font-size: 0.86rem;
       font-weight: 800;
       color: var(--mut);
     }
 
-    /* قسم التعليقات في حلقة دائرية بلا نهاية */
-    .rev-sec { margin-bottom: 26px; overflow: hidden; }
+    /* الخدمات */
+    .srv-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .srv-item {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-right: 4px solid var(--teal-800);
+      border-radius: 12px;
+      padding: 13px 14px;
+    }
+    .srv-item h3 {
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: var(--teal-900);
+      margin-bottom: 4px;
+    }
+    .srv-item p {
+      font-size: 0.85rem;
+      color: var(--mut);
+      margin-bottom: 7px;
+    }
+    .srv-item a {
+      font-size: 0.83rem;
+      font-weight: 900;
+      color: var(--copper-700);
+    }
+
+    /* التعليقات في حلقة دائرية بلا نهاية */
     .marquee {
       overflow: hidden;
       width: 100%;
-      padding: 4px 0;
+      padding: 2px 0;
     }
     .rev-track {
       display: flex;
-      gap: 13px;
+      gap: 12px;
       width: max-content;
       animation: loopRev 52s linear infinite;
     }
@@ -340,54 +265,53 @@
       100% { transform: translateX(50%); }
     }
     .rev-card {
-      width: 280px;
-      background: var(--card);
+      width: 268px;
+      background: var(--bg);
       border: 1px solid var(--line);
-      border-radius: 15px;
-      padding: 15px;
+      border-radius: 13px;
+      padding: 13px;
       flex-shrink: 0;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
     }
     .rev-head {
       display: flex;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 8px;
+      gap: 9px;
+      margin-bottom: 7px;
     }
     .rev-av {
-      width: 46px;
-      height: 46px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
       object-fit: cover;
       flex-shrink: 0;
-      border: 2px solid var(--gd-500);
-      background: var(--em-50);
+      border: 2px solid var(--teal-800);
+      background: #ffffff;
     }
     .rev-name {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 900;
-      color: var(--em-900);
+      color: var(--teal-900);
       display: block;
     }
-    .rev-stars { color: var(--gd-500); font-size: 0.85rem; }
-    .rev-txt { font-size: 0.85rem; color: var(--mut); line-height: 1.65; }
+    .rev-stars { color: #eab308; font-size: 0.82rem; }
+    .rev-txt { font-size: 0.84rem; color: var(--mut); line-height: 1.6; }
 
     /* الأسئلة الشائعة */
     .faq-item {
-      background: var(--card);
+      background: var(--bg);
       border: 1px solid var(--line);
-      border-radius: 13px;
-      margin-bottom: 9px;
+      border-radius: 11px;
+      margin-bottom: 8px;
     }
     .faq-q {
       width: 100%;
       background: none;
       border: none;
-      padding: 14px 16px;
+      padding: 13px 14px;
       text-align: right;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 900;
-      color: var(--em-900);
+      color: var(--teal-900);
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -396,23 +320,23 @@
     }
     .faq-a {
       display: none;
-      padding: 0 16px 14px;
-      font-size: 0.87rem;
+      padding: 0 14px 13px;
+      font-size: 0.85rem;
       color: var(--mut);
-      line-height: 1.7;
+      line-height: 1.65;
     }
     .faq-item.open .faq-a { display: block; }
 
     /* التذييل */
     footer {
-      background: var(--em-950);
-      color: #e7e5e4;
+      background: var(--teal-950);
+      color: #e2e8f0;
       text-align: center;
-      padding: 22px 14px 28px;
-      border-top: 3px solid var(--gd-500);
+      padding: 20px 14px 26px;
+      border-top: 3px solid var(--gold-400);
     }
-    footer h4 { color: #fde68a; font-size: 1.06rem; font-weight: 900; margin-bottom: 6px; }
-    footer p { font-size: 0.84rem; color: #d6d3d1; }
+    footer h4 { color: var(--gold-300); font-size: 1.02rem; font-weight: 900; margin-bottom: 5px; }
+    footer p { font-size: 0.82rem; color: #cbd5e1; }
 
     /* الشريط السفلي الثابت */
     .bottom-dock {
@@ -423,14 +347,14 @@
       z-index: 950;
       background: #ffffff;
       border-top: 1px solid var(--line);
-      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.08);
     }
     .live-views-strip {
-      background: linear-gradient(90deg, var(--em-950), var(--em-900), var(--em-950));
-      color: #fde68a;
+      background: var(--teal-950);
+      color: var(--gold-300);
       text-align: center;
       padding: 4px 10px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 900;
       display: flex;
       align-items: center;
@@ -446,18 +370,28 @@
       display: inline-block;
     }
     .views-num {
-      background: rgba(245, 158, 11, 0.2);
-      border: 1px solid rgba(245, 158, 11, 0.5);
+      background: rgba(250, 204, 21, 0.18);
+      border: 1px solid rgba(250, 204, 21, 0.45);
       padding: 0 9px;
       border-radius: 99px;
       color: #ffffff;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
     }
     .dock-btns {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
       padding: 8px 12px;
+    }
+    .dock-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 10px;
+      border-radius: 11px;
+      font-size: 0.92rem;
+      font-weight: 900;
+      color: #ffffff;
     }
 
     /* نافذة تكبير الصور واللوحة السرية */
@@ -466,7 +400,7 @@
       position: fixed;
       inset: 0;
       z-index: 2000;
-      background: rgba(2, 44, 34, 0.92);
+      background: rgba(8, 51, 68, 0.92);
       align-items: center;
       justify-content: center;
       flex-direction: column;
@@ -477,7 +411,7 @@
     .lb-bar { display: flex; gap: 8px; margin-top: 12px; }
     .lb-bar button {
       background: #ffffff;
-      color: var(--em-900);
+      color: var(--teal-900);
       border: none;
       padding: 8px 15px;
       border-radius: 9px;
@@ -491,10 +425,10 @@
       max-width: 360px;
       width: 100%;
       text-align: center;
-      border: 2px solid var(--em-900);
+      border: 2px solid var(--teal-900);
     }
-    .modal-card h4 { color: var(--em-900); font-size: 1.08rem; font-weight: 900; margin-bottom: 6px; }
-    .big-num { font-size: 2.3rem; font-weight: 900; color: var(--gd-700); margin: 8px 0; }
+    .modal-card h4 { color: var(--teal-900); font-size: 1.08rem; font-weight: 900; margin-bottom: 6px; }
+    .big-num { font-size: 2.3rem; font-weight: 900; color: var(--copper-700); margin: 8px 0; }
     .st-box {
       background: var(--bg);
       padding: 9px;
@@ -509,103 +443,83 @@
 
   <div class="basmala">بسم الله الرحمن الرحيم</div>
 
-  <header>
-    <div class="hdr-in">
-      <div class="brand" id="secretTap">
-        <div class="logo-box">ج</div>
-        <div>
-          <h1>جوهرة جدة</h1>
-          <span>لصيانة وتعديل دواليب المطابخ</span>
-        </div>
-      </div>
-      <button type="button" class="menu-btn" id="menuBtn">القائمة</button>
-    </div>
-    <nav id="navBox">
-      <a href="#offer">عرض الخصم</a>
-      <a href="#services">خدمات الصيانة</a>
-      <a href="#gallery">معرض الأعمال</a>
-      <a href="#reviews">آراء العملاء</a>
-      <a href="#faq">الأسئلة الشائعة</a>
-    </nav>
+  <header class="top-banner" id="secretTap">
+    <h1>جوهرة جدة لصيانة وتعديل دواليب المطابخ</h1>
+    <p>خدمة فورية متخصصة داخل جدة بقطع غيار أصلية وضمان دقة العمل</p>
   </header>
 
   <main class="wrap">
-    <section class="offer-hero" id="offer">
-      <span class="offer-pill">عرض خاص ليوم الاثنين</span>
-      <h2>احصل الآن على خصم <b>37%</b> على صيانة وتعديل دواليب المطابخ</h2>
-      <p>احجز عرضك الآن قبل يوم الاثنين عبر واتساب ونفذ الصيانة لاحقا في الوقت الذي يناسبك</p>
-      <div class="cd-grid">
-        <div class="cd-box"><span id="cdD">00</span><small>يوم</small></div>
-        <div class="cd-box"><span id="cdH">00</span><small>ساعة</small></div>
-        <div class="cd-box"><span id="cdM">00</span><small>دقيقة</small></div>
-        <div class="cd-box"><span id="cdS">00</span><small>ثانية</small></div>
-      </div>
-      <div class="cta-grid">
-        <a class="btn btn-wa" href="https://wa.me/966543782319?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%88%D8%B1%D8%AD%D9%85%D8%A9%20%D8%A7%D9%84%D9%84%D9%87%20%D8%AD%D9%8A%D8%A7%D9%83%20%D8%A7%D9%84%D9%84%D9%87%20%D9%8A%D8%A7%20%D8%A3%D8%A8%D9%88%20%D9%87%D8%A7%D8%AC%D8%B1%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%B9%D8%AF%D9%8A%D9%84%20%D9%88%D8%B5%D9%8A%D8%A7%D9%86%D8%A9%20%D8%AF%D9%88%D8%A7%D9%84%D9%8A%D8%A8%20%D8%A7%D9%84%D9%85%D8%B7%D8%A7%D8%A8%D8%AE%20%D9%88%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AD%D8%AC%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%AE%D8%B5%D9%85%2037%25%20%D9%88%D8%AA%D8%AB%D8%A8%D9%8A%D8%AA%D9%87%20%D9%84%D9%84%D8%B9%D9%85%D9%84%20%D9%84%D8%A7%D8%AD%D9%82%D8%A7%20%D8%AF%D8%A7%D8%AE%D9%84%20%D8%AC%D8%AF%D8%A9" target="_blank" rel="noopener">واتساب</a>
-        <a class="btn btn-call" href="tel:+966543782319">اتصال مباشر 0543782319</a>
+    <!-- مربع العرض الخاص المدمج والهادئ -->
+    <section class="promo-box" id="offer">
+      <div class="promo-line-1">عرض خاص <span>خصم 37%</span> على صيانة وتعديل دواليب المطابخ بجدة</div>
+      <div class="promo-line-2">
+        احجز قبل نهاية يوم الاثنين <span id="nextMonDate"></span>
+        <small>واحتفظ بالخصم حتى لو كان التنفيذ لاحقاً</small>
       </div>
     </section>
 
-    <section id="services">
-      <div class="sec-head">
-        <h3 class="sec-title">خدمات صيانة وتعديل دواليب المطابخ</h3>
-      </div>
-      <div class="srv-grid">
-        <article class="srv">
-          <h4>تعديل ووزنية أبواب المطابخ الساقطة</h4>
-          <p>ضبط زوايا واستقامة الأبواب المائلة للدواليب الألمنيوم والخشب لتغلق بإحكام وانسيابية بدون احتكاك</p>
-          <a href="https://wa.me/966543782319?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%88%D8%B1%D8%AD%D9%85%D8%A9%20%D8%A7%D9%84%D9%84%D9%87%20%D8%AD%D9%8A%D8%A7%D9%83%20%D8%A7%D9%84%D9%84%D9%87%20%D9%8A%D8%A7%20%D8%A3%D8%A8%D9%88%20%D9%87%D8%A7%D8%AC%D8%B1%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%B9%D8%AF%D9%8A%D9%84%20%D9%88%D8%B5%D9%8A%D8%A7%D9%86%D8%A9%20%D8%AF%D9%88%D8%A7%D9%84%D9%8A%D8%A8%20%D8%A7%D9%84%D9%85%D8%B7%D8%A7%D8%A8%D8%AE%20%D9%88%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AD%D8%AC%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%AE%D8%B5%D9%85%2037%25%20%D9%88%D8%AA%D8%AB%D8%A8%D9%8A%D8%AA%D9%87%20%D9%84%D9%84%D8%B9%D9%85%D9%84%20%D9%84%D8%A7%D8%AD%D9%82%D8%A7%20%D8%AF%D8%A7%D8%AE%D9%84%20%D8%AC%D8%AF%D8%A9" target="_blank" rel="noopener">اطلب الخدمة الآن ←</a>
-        </article>
-        <article class="srv">
-          <h4>تبديل وتركيب مفصلات هيدروليك وبستم</h4>
-          <p>استبدال المفصلات العادية والتالفة بمفصلات هيدروليك أصلية ناعمة الإغلاق أو مساعدات بستم عالية التحمل</p>
-          <a href="https://wa.me/966543782319?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%88%D8%B1%D8%AD%D9%85%D8%A9%20%D8%A7%D9%84%D9%84%D9%87%20%D8%AD%D9%8A%D8%A7%D9%83%20%D8%A7%D9%84%D9%84%D9%87%20%D9%8A%D8%A7%20%D8%A3%D8%A8%D9%88%20%D9%87%D8%A7%D8%AC%D8%B1%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%B9%D8%AF%D9%8A%D9%84%20%D9%88%D8%B5%D9%8A%D8%A7%D9%86%D8%A9%20%D8%AF%D9%88%D8%A7%D9%84%D9%8A%D8%A8%20%D8%A7%D9%84%D9%85%D8%B7%D8%A7%D8%A8%D8%AE%20%D9%88%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AD%D8%AC%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%AE%D8%B5%D9%85%2037%25%20%D9%88%D8%AA%D8%AB%D8%A8%D9%8A%D8%AA%D9%87%20%D9%84%D9%84%D8%B9%D9%85%D9%84%20%D9%84%D8%A7%D8%AD%D9%82%D8%A7%20%D8%AF%D8%A7%D8%AE%D9%84%20%D8%AC%D8%AF%D8%A9" target="_blank" rel="noopener">اطلب الخدمة الآن ←</a>
-        </article>
-        <article class="srv">
-          <h4>إصلاح وتغيير سحابات الأدراج</h4>
-          <p>حل مشكلة الأدراج العالقة أو الساقطة وتركيب سحابات رمان أصلية مع ضبط المقاسات بدقة</p>
-          <a href="https://wa.me/966543782319?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%88%D8%B1%D8%AD%D9%85%D8%A9%20%D8%A7%D9%84%D9%84%D9%87%20%D8%AD%D9%8A%D8%A7%D9%83%20%D8%A7%D9%84%D9%84%D9%87%20%D9%8A%D8%A7%20%D8%A3%D8%A8%D9%88%20%D9%87%D8%A7%D8%AC%D8%B1%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%B9%D8%AF%D9%8A%D9%84%20%D9%88%D8%B5%D9%8A%D8%A7%D9%86%D8%A9%20%D8%AF%D9%88%D8%A7%D9%84%D9%8A%D8%A8%20%D8%A7%D9%84%D9%85%D8%B7%D8%A7%D8%A8%D8%AE%20%D9%88%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AD%D8%AC%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%AE%D8%B5%D9%85%2037%25%20%D9%88%D8%AA%D8%AB%D8%A8%D9%8A%D8%AA%D9%87%20%D9%84%D9%84%D8%B9%D9%85%D9%84%20%D9%84%D8%A7%D8%AD%D9%82%D8%A7%20%D8%AF%D8%A7%D8%AE%D9%84%20%D8%AC%D8%AF%D8%A9" target="_blank" rel="noopener">اطلب الخدمة الآن ←</a>
-        </article>
-        <article class="srv">
-          <h4>تفصيل وقص مكان غسالة الصحون</h4>
-          <p>تعديل الدواليب وقص الرخام وتجهيز الفتحة المناسبة لغسالة الصحون والفرن مع الحفاظ على تناسق المطبخ</p>
-          <a href="https://wa.me/966543782319?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%88%D8%B1%D8%AD%D9%85%D8%A9%20%D8%A7%D9%84%D9%84%D9%87%20%D8%AD%D9%8A%D8%A7%D9%83%20%D8%A7%D9%84%D9%84%D9%87%20%D9%8A%D8%A7%20%D8%A3%D8%A8%D9%88%20%D9%87%D8%A7%D8%AC%D8%B1%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%B9%D8%AF%D9%8A%D9%84%20%D9%88%D8%B5%D9%8A%D8%A7%D9%86%D8%A9%20%D8%AF%D9%88%D8%A7%D9%84%D9%8A%D8%A8%20%D8%A7%D9%84%D9%85%D8%B7%D8%A7%D8%A8%D8%AE%20%D9%88%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AD%D8%AC%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%AE%D8%B5%D9%85%2037%25%20%D9%88%D8%AA%D8%AB%D8%A8%D9%8A%D8%AA%D9%87%20%D9%84%D9%84%D8%B9%D9%85%D9%84%20%D9%84%D8%A7%D8%AD%D9%82%D8%A7%20%D8%AF%D8%A7%D8%AE%D9%84%20%D8%AC%D8%AF%D8%A9" target="_blank" rel="noopener">اطلب الخدمة الآن ←</a>
-        </article>
-        <article class="srv">
-          <h4>صيانة وتقوية المطابخ الألمنيوم والخشب</h4>
-          <p>تثبيت الدواليب العلوية والسفلية المتهالكة وتبديل الألواح التالفة والمقابض والأرجل وتجديد الواجهات</p>
-          <a href="https://wa.me/966543782319?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%88%D8%B1%D8%AD%D9%85%D8%A9%20%D8%A7%D9%84%D9%84%D9%87%20%D8%AD%D9%8A%D8%A7%D9%83%20%D8%A7%D9%84%D9%84%D9%87%20%D9%8A%D8%A7%20%D8%A3%D8%A8%D9%88%20%D9%87%D8%A7%D8%AC%D8%B1%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%B9%D8%AF%D9%8A%D9%84%20%D9%88%D8%B5%D9%8A%D8%A7%D9%86%D8%A9%20%D8%AF%D9%88%D8%A7%D9%84%D9%8A%D8%A8%20%D8%A7%D9%84%D9%85%D8%B7%D8%A7%D8%A8%D8%AE%20%D9%88%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AD%D8%AC%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%AE%D8%B5%D9%85%2037%25%20%D9%88%D8%AA%D8%AB%D8%A8%D9%8A%D8%AA%D9%87%20%D9%84%D9%84%D8%B9%D9%85%D9%84%20%D9%84%D8%A7%D8%AD%D9%82%D8%A7%20%D8%AF%D8%A7%D8%AE%D9%84%20%D8%AC%D8%AF%D8%A9" target="_blank" rel="noopener">اطلب الخدمة الآن ←</a>
-        </article>
-        <article class="srv">
-          <h4>تغيير رخام المطبخ وتجديد الأحواض</h4>
-          <p>فك وتركيب رخام المطابخ الصناعي والطبيعي وتبديل أحواض الغسيل والخلطات مع العزل المحكم</p>
-          <a href="https://wa.me/966543782319?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%88%D8%B1%D8%AD%D9%85%D8%A9%20%D8%A7%D9%84%D9%84%D9%87%20%D8%AD%D9%8A%D8%A7%D9%83%20%D8%A7%D9%84%D9%84%D9%87%20%D9%8A%D8%A7%20%D8%A3%D8%A8%D9%88%20%D9%87%D8%A7%D8%AC%D8%B1%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%B9%D8%AF%D9%8A%D9%84%20%D9%88%D8%B5%D9%8A%D8%A7%D9%86%D8%A9%20%D8%AF%D9%88%D8%A7%D9%84%D9%8A%D8%A8%20%D8%A7%D9%84%D9%85%D8%B7%D8%A7%D8%A8%D8%AE%20%D9%88%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AD%D8%AC%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%AE%D8%B5%D9%85%2037%25%20%D9%88%D8%AA%D8%AB%D8%A8%D9%8A%D8%AA%D9%87%20%D9%84%D9%84%D8%B9%D9%85%D9%84%20%D9%84%D8%A7%D8%AD%D9%82%D8%A7%20%D8%AF%D8%A7%D8%AE%D9%84%20%D8%AC%D8%AF%D8%A9" target="_blank" rel="noopener">اطلب الخدمة الآن ←</a>
-        </article>
-      </div>
-    </section>
+    <!-- أزرار الاتصال والواتساب المتراصة -->
+    <div class="stack-btns">
+      <a class="btn-full btn-call-main" href="tel:+966543782319">اتصال مباشر 0543782319</a>
+      <a class="btn-full btn-wa-main" href="https://wa.me/966543782319?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%88%D8%B1%D8%AD%D9%85%D8%A9%20%D8%A7%D9%84%D9%84%D9%87%20%D8%AD%D9%8A%D8%A7%D9%83%20%D8%A7%D9%84%D9%84%D9%87%20%D9%8A%D8%A7%20%D8%A3%D8%A8%D9%88%20%D9%87%D8%A7%D8%AC%D8%B1%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%B9%D8%AF%D9%8A%D9%84%20%D9%88%D8%B5%D9%8A%D8%A7%D9%86%D8%A9%20%D8%AF%D9%88%D8%A7%D9%84%D9%8A%D8%A8%20%D8%A7%D9%84%D9%85%D8%B7%D8%A7%D8%A8%D8%AE%20%D9%88%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AD%D8%AC%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%AE%D8%B5%D9%85%2037%25%20%D9%88%D8%AA%D8%AB%D8%A8%D9%8A%D8%AA%D9%87%20%D9%84%D9%84%D8%B9%D9%85%D9%84%20%D9%84%D8%A7%D8%AD%D9%82%D8%A7%20%D8%AF%D8%A7%D8%AE%D9%84%20%D8%AC%D8%AF%D8%A9" target="_blank" rel="noopener">مراسلة واتساب</a>
+    </div>
 
-    <section class="gal-box" id="gallery">
-      <div class="sec-head">
-        <h3 class="sec-title">معرض أعمال صيانة وتعديل المطابخ</h3>
-      </div>
+    <!-- معرض الأعمال -->
+    <section class="card-sec" id="gallery">
+      <h2 class="sec-title">معرض أعمالنا (قبل وبعد الصيانة الاحترافية)</h2>
       <div class="gal-track" id="galTrack">
         <div class="gal-empty" id="galMsg">سيتم عرض صور أعمال صيانة المطابخ في جدة هنا تلقائيا</div>
       </div>
     </section>
 
-    <section class="rev-sec" id="reviews">
-      <div class="sec-head">
-        <h3 class="sec-title">آراء عملائنا في جدة</h3>
+    <!-- خدمات الصيانة -->
+    <section class="card-sec" id="services">
+      <h2 class="sec-title">خدمات صيانة وتعديل دواليب المطابخ</h2>
+      <div class="srv-list">
+        <article class="srv-item">
+          <h3>تعديل ووزنية أبواب المطابخ الساقطة</h3>
+          <p>ضبط زوايا واستقامة الأبواب المائلة للدواليب الألمنيوم والخشب لتغلق بإحكام وانسيابية بدون احتكاك</p>
+          <a href="https://wa.me/966543782319?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%88%D8%B1%D8%AD%D9%85%D8%A9%20%D8%A7%D9%84%D9%84%D9%87%20%D8%AD%D9%8A%D8%A7%D9%83%20%D8%A7%D9%84%D9%84%D9%87%20%D9%8A%D8%A7%20%D8%A3%D8%A8%D9%88%20%D9%87%D8%A7%D8%AC%D8%B1%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%B9%D8%AF%D9%8A%D9%84%20%D9%88%D8%B5%D9%8A%D8%A7%D9%86%D8%A9%20%D8%AF%D9%88%D8%A7%D9%84%D9%8A%D8%A8%20%D8%A7%D9%84%D9%85%D8%B7%D8%A7%D8%A8%D8%AE%20%D9%88%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AD%D8%AC%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%AE%D8%B5%D9%85%2037%25%20%D9%88%D8%AA%D8%AB%D8%A8%D9%8A%D8%AA%D9%87%20%D9%84%D9%84%D8%B9%D9%85%D9%84%20%D9%84%D8%A7%D8%AD%D9%82%D8%A7%20%D8%AF%D8%A7%D8%AE%D9%84%20%D8%AC%D8%AF%D8%A9" target="_blank" rel="noopener">اطلب الخدمة عبر واتساب ←</a>
+        </article>
+        <article class="srv-item">
+          <h3>تبديل وتركيب مفصلات هيدروليك وبستم</h3>
+          <p>استبدال المفصلات العادية والتالفة بمفصلات هيدروليك أصلية ناعمة الإغلاق أو مساعدات بستم عالية التحمل</p>
+          <a href="https://wa.me/966543782319?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%88%D8%B1%D8%AD%D9%85%D8%A9%20%D8%A7%D9%84%D9%84%D9%87%20%D8%AD%D9%8A%D8%A7%D9%83%20%D8%A7%D9%84%D9%84%D9%87%20%D9%8A%D8%A7%20%D8%A3%D8%A8%D9%88%20%D9%87%D8%A7%D8%AC%D8%B1%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%B9%D8%AF%D9%8A%D9%84%20%D9%88%D8%B5%D9%8A%D8%A7%D9%86%D8%A9%20%D8%AF%D9%88%D8%A7%D9%84%D9%8A%D8%A8%20%D8%A7%D9%84%D9%85%D8%B7%D8%A7%D8%A8%D8%AE%20%D9%88%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AD%D8%AC%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%AE%D8%B5%D9%85%2037%25%20%D9%88%D8%AA%D8%AB%D8%A8%D9%8A%D8%AA%D9%87%20%D9%84%D9%84%D8%B9%D9%85%D9%84%20%D9%84%D8%A7%D8%AD%D9%82%D8%A7%20%D8%AF%D8%A7%D8%AE%D9%84%20%D8%AC%D8%AF%D8%A9" target="_blank" rel="noopener">اطلب الخدمة عبر واتساب ←</a>
+        </article>
+        <article class="srv-item">
+          <h3>إصلاح وتغيير سحابات الأدراج</h3>
+          <p>حل مشكلة الأدراج العالقة أو الساقطة وتركيب سحابات رمان أصلية مع ضبط المقاسات بدقة</p>
+          <a href="https://wa.me/966543782319?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%88%D8%B1%D8%AD%D9%85%D8%A9%20%D8%A7%D9%84%D9%84%D9%87%20%D8%AD%D9%8A%D8%A7%D9%83%20%D8%A7%D9%84%D9%84%D9%87%20%D9%8A%D8%A7%20%D8%A3%D8%A8%D9%88%20%D9%87%D8%A7%D8%AC%D8%B1%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%B9%D8%AF%D9%8A%D9%84%20%D9%88%D8%B5%D9%8A%D8%A7%D9%86%D8%A9%20%D8%AF%D9%88%D8%A7%D9%84%D9%8A%D8%A8%20%D8%A7%D9%84%D9%85%D8%B7%D8%A7%D8%A8%D8%AE%20%D9%88%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AD%D8%AC%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%AE%D8%B5%D9%85%2037%25%20%D9%88%D8%AA%D8%AB%D8%A8%D9%8A%D8%AA%D9%87%20%D9%84%D9%84%D8%B9%D9%85%D9%84%20%D9%84%D8%A7%D8%AD%D9%82%D8%A7%20%D8%AF%D8%A7%D8%AE%D9%84%20%D8%AC%D8%AF%D8%A9" target="_blank" rel="noopener">اطلب الخدمة عبر واتساب ←</a>
+        </article>
+        <article class="srv-item">
+          <h3>تفصيل وقص مكان غسالة الصحون</h3>
+          <p>تعديل الدواليب وقص الرخام وتجهيز الفتحة المناسبة لغسالة الصحون والفرن مع الحفاظ على تناسق المطبخ</p>
+          <a href="https://wa.me/966543782319?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%88%D8%B1%D8%AD%D9%85%D8%A9%20%D8%A7%D9%84%D9%84%D9%87%20%D8%AD%D9%8A%D8%A7%D9%83%20%D8%A7%D9%84%D9%84%D9%87%20%D9%8A%D8%A7%20%D8%A3%D8%A8%D9%88%20%D9%87%D8%A7%D8%AC%D8%B1%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%B9%D8%AF%D9%8A%D9%84%20%D9%88%D8%B5%D9%8A%D8%A7%D9%86%D8%A9%20%D8%AF%D9%88%D8%A7%D9%84%D9%8A%D8%A8%20%D8%A7%D9%84%D9%85%D8%B7%D8%A7%D8%A8%D8%AE%20%D9%88%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AD%D8%AC%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%AE%D8%B5%D9%85%2037%25%20%D9%88%D8%AA%D8%AB%D8%A8%D9%8A%D8%AA%D9%87%20%D9%84%D9%84%D8%B9%D9%85%D9%84%20%D9%84%D8%A7%D8%AD%D9%82%D8%A7%20%D8%AF%D8%A7%D8%AE%D9%84%20%D8%AC%D8%AF%D8%A9" target="_blank" rel="noopener">اطلب الخدمة عبر واتساب ←</a>
+        </article>
+        <article class="srv-item">
+          <h3>صيانة وتقوية المطابخ الألمنيوم والخشب</h3>
+          <p>تثبيت الدواليب العلوية والسفلية المتهالكة وتبديل الألواح التالفة والمقابض والأرجل وتجديد الواجهات</p>
+          <a href="https://wa.me/966543782319?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%88%D8%B1%D8%AD%D9%85%D8%A9%20%D8%A7%D9%84%D9%84%D9%87%20%D8%AD%D9%8A%D8%A7%D9%83%20%D8%A7%D9%84%D9%84%D9%87%20%D9%8A%D8%A7%20%D8%A3%D8%A8%D9%88%20%D9%87%D8%A7%D8%AC%D8%B1%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%B9%D8%AF%D9%8A%D9%84%20%D9%88%D8%B5%D9%8A%D8%A7%D9%86%D8%A9%20%D8%AF%D9%88%D8%A7%D9%84%D9%8A%D8%A8%20%D8%A7%D9%84%D9%85%D8%B7%D8%A7%D8%A8%D8%AE%20%D9%88%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AD%D8%AC%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%AE%D8%B5%D9%85%2037%25%20%D9%88%D8%AA%D8%AB%D8%A8%D9%8A%D8%AA%D9%87%20%D9%84%D9%84%D8%B9%D9%85%D9%84%20%D9%84%D8%A7%D8%AD%D9%82%D8%A7%20%D8%AF%D8%A7%D8%AE%D9%84%20%D8%AC%D8%AF%D8%A9" target="_blank" rel="noopener">اطلب الخدمة عبر واتساب ←</a>
+        </article>
+        <article class="srv-item">
+          <h3>تغيير رخام المطبخ وتجديد الأحواض</h3>
+          <p>فك وتركيب رخام المطابخ الصناعي والطبيعي وتبديل أحواض الغسيل والخلطات مع العزل المحكم</p>
+          <a href="https://wa.me/966543782319?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%88%D8%B1%D8%AD%D9%85%D8%A9%20%D8%A7%D9%84%D9%84%D9%87%20%D8%AD%D9%8A%D8%A7%D9%83%20%D8%A7%D9%84%D9%84%D9%87%20%D9%8A%D8%A7%20%D8%A3%D8%A8%D9%88%20%D9%87%D8%A7%D8%AC%D8%B1%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%B9%D8%AF%D9%8A%D9%84%20%D9%88%D8%B5%D9%8A%D8%A7%D9%86%D8%A9%20%D8%AF%D9%88%D8%A7%D9%84%D9%8A%D8%A8%20%D8%A7%D9%84%D9%85%D8%B7%D8%A7%D8%A8%D8%AE%20%D9%88%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AD%D8%AC%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%AE%D8%B5%D9%85%2037%25%20%D9%88%D8%AA%D8%AB%D8%A8%D9%8A%D8%AA%D9%87%20%D9%84%D9%84%D8%B9%D9%85%D9%84%20%D9%84%D8%A7%D8%AD%D9%82%D8%A7%20%D8%AF%D8%A7%D8%AE%D9%84%20%D8%AC%D8%AF%D8%A9" target="_blank" rel="noopener">اطلب الخدمة عبر واتساب ←</a>
+        </article>
       </div>
+    </section>
+
+    <!-- آراء العملاء -->
+    <section class="card-sec" id="reviews">
+      <h2 class="sec-title">آراء عملائنا في جدة</h2>
       <div class="marquee">
         <div class="rev-track" id="revTrack"></div>
       </div>
     </section>
 
-    <section id="faq">
-      <div class="sec-head">
-        <h3 class="sec-title">الأسئلة الشائعة</h3>
-      </div>
+    <!-- الأسئلة الشائعة -->
+    <section class="card-sec" id="faq">
+      <h2 class="sec-title">الأسئلة الشائعة</h2>
 
       <div class="faq-item open">
         <button type="button" class="faq-q">كيف أستفيد من عرض خصم 37% وهل أقدر أحجزه وأشتغل بعدين؟ <span>+</span></button>
@@ -649,6 +563,7 @@
     <p>نطاق العمل داخل مدينة جدة فقط | للتواصل والواتساب 0543782319</p>
   </footer>
 
+  <!-- الشريط السفلي الثابت -->
   <div class="bottom-dock">
     <div class="live-views-strip">
       <span class="pulse-dot"></span>
@@ -656,11 +571,12 @@
       <span class="views-num" id="liveViews">15120</span>
     </div>
     <div class="dock-btns">
-      <a class="btn btn-wa" href="https://wa.me/966543782319?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%88%D8%B1%D8%AD%D9%85%D8%A9%20%D8%A7%D9%84%D9%84%D9%87%20%D8%AD%D9%8A%D8%A7%D9%83%20%D8%A7%D9%84%D9%84%D9%87%20%D9%8A%D8%A7%20%D8%A3%D8%A8%D9%88%20%D9%87%D8%A7%D8%AC%D8%B1%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%B9%D8%AF%D9%8A%D9%84%20%D9%88%D8%B5%D9%8A%D8%A7%D9%86%D8%A9%20%D8%AF%D9%88%D8%A7%D9%84%D9%8A%D8%A8%20%D8%A7%D9%84%D9%85%D8%B7%D8%A7%D8%A8%D8%AE%20%D9%88%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AD%D8%AC%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%AE%D8%B5%D9%85%2037%25%20%D9%88%D8%AA%D8%AB%D8%A8%D9%8A%D8%AA%D9%87%20%D9%84%D9%84%D8%B9%D9%85%D9%84%20%D9%84%D8%A7%D8%AD%D9%82%D8%A7%20%D8%AF%D8%A7%D8%AE%D9%84%20%D8%AC%D8%AF%D8%A9" target="_blank" rel="noopener">واتساب</a>
-      <a class="btn btn-call" href="tel:+966543782319">اتصال مباشر 0543782319</a>
+      <a class="dock-btn btn-wa-main" href="https://wa.me/966543782319?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%88%D8%B1%D8%AD%D9%85%D8%A9%20%D8%A7%D9%84%D9%84%D9%87%20%D8%AD%D9%8A%D8%A7%D9%83%20%D8%A7%D9%84%D9%84%D9%87%20%D9%8A%D8%A7%20%D8%A3%D8%A8%D9%88%20%D9%87%D8%A7%D8%AC%D8%B1%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%B9%D8%AF%D9%8A%D9%84%20%D9%88%D8%B5%D9%8A%D8%A7%D9%86%D8%A9%20%D8%AF%D9%88%D8%A7%D9%84%D9%8A%D8%A8%20%D8%A7%D9%84%D9%85%D8%B7%D8%A7%D8%A8%D8%AE%20%D9%88%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AD%D8%AC%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%AE%D8%B5%D9%85%2037%25%20%D9%88%D8%AA%D8%AB%D8%A8%D9%8A%D8%AA%D9%87%20%D9%84%D9%84%D8%B9%D9%85%D9%84%20%D9%84%D8%A7%D8%AD%D9%82%D8%A7%20%D8%AF%D8%A7%D8%AE%D9%84%20%D8%AC%D8%AF%D8%A9" target="_blank" rel="noopener">واتساب مباشر</a>
+      <a class="dock-btn btn-call-main" href="tel:+966543782319">اتصال 0543782319</a>
     </div>
   </div>
 
+  <!-- نافذة تكبير الصور -->
   <div class="lb" id="lb">
     <img id="lbImg" src="" alt="أعمال صيانة مطابخ بجدة">
     <div class="lb-bar">
@@ -670,39 +586,36 @@
     </div>
   </div>
 
+  <!-- اللوحة السرية لزوار اليوم -->
   <div class="modal" id="secModal">
     <div class="modal-card">
       <h4>زوار الموقع اليوم</h4>
       <div class="big-num" id="dailyNum">0</div>
       <div class="st-box" id="exStat">حالة جهازك غير مستبعد</div>
-      <button type="button" class="btn btn-wa" style="width:100%;margin-bottom:8px;" id="exToggle">استبعاد جهازي من العد</button>
-      <button type="button" class="btn btn-call" style="width:100%;" id="secClose">إغلاق</button>
+      <button type="button" class="btn-full btn-wa-main" style="margin-bottom:8px;border:none;cursor:pointer;" id="exToggle">استبعاد جهازي من العد</button>
+      <button type="button" class="btn-full btn-call-main" style="border:none;cursor:pointer;" id="secClose">إغلاق</button>
     </div>
   </div>
 
   <script>
-    document.getElementById('menuBtn').onclick = function() {
-      document.getElementById('navBox').classList.toggle('open');
-    };
     document.querySelectorAll('.faq-q').forEach(function(b) {
       b.onclick = function() { b.parentElement.classList.toggle('open'); };
     });
 
-    // تجديد العرض تلقائيا في الخلفية كل ليلة اثنين الساعة 12 منتصف الليل بتوقيت السعودية
-    function tickOffer() {
+    // حساب تاريخ يوم الاثنين القادم تلقائيا وتحديثه كل ليلة اثنين الساعة 12 منتصف الليل بتوقيت السعودية
+    function updateMondayDate() {
       var off = 3 * 3600000;
       var now = new Date(Date.now() + off);
       var d = now.getUTCDay();
       var add = (d === 1) ? 7 : ((8 - d) % 7);
-      var tgt = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + add, 0, 0, 0) - off;
-      var diff = Math.max(0, tgt - Date.now());
-      document.getElementById('cdD').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
-      document.getElementById('cdH').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
-      document.getElementById('cdM').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
-      document.getElementById('cdS').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+      var mon = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + add));
+      var y = mon.getUTCFullYear();
+      var m = String(mon.getUTCMonth() + 1).padStart(2, '0');
+      var day = String(mon.getUTCDate()).padStart(2, '0');
+      document.getElementById('nextMonDate').textContent = y + '/' + m + '/' + day;
     }
-    tickOffer();
-    setInterval(tickOffer, 1000);
+    updateMondayDate();
+    setInterval(updateMondayDate, 60000);
 
     // 15 تعليق طبيعي بدون أحياء مع صور رجال طبيعيين وصور ورود وأزهار للأسماء النسائية في حلقة دائرية بلا نهاية
     var flower1 = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#ecfdf5"/><circle cx="50" cy="30" r="16" fill="#f43f5e"/><circle cx="70" cy="46" r="16" fill="#fb7185"/><circle cx="62" cy="68" r="16" fill="#e11d48"/><circle cx="38" cy="68" r="16" fill="#fb7185"/><circle cx="30" cy="46" r="16" fill="#f43f5e"/><circle cx="50" cy="50" r="12" fill="#f59e0b"/></svg>');
