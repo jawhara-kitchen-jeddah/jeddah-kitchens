@@ -7,14 +7,14 @@
   <meta name="description" content="فني متخصص في صيانة وتعديل دواليب المطابخ الألمنيوم والخشب في جدة وتبديل المفصلات الهيدروليك والبستم وسحابات الأدراج وقص مكان غسالة الصحون وتجديد الفورمايكا والرخام والأحواض احجز خصم 37% عبر واتساب 0598720319">
   <meta name="keywords" content="صيانة دواليب مطابخ بجدة, فني صيانة مطابخ بجدة, تعديل ابواب المطبخ الساقطة, تغيير مفصلات هيدروليك, تغيير مفصلات بستم, تغيير سحابات ادراج المطبخ, قص مكان غسالة الصحون جدة, تغيير فورمايكا المطبخ جدة, جوهرة جدة">
   <meta name="theme-color" content="#0f4c5c">
-  <script>
+  <script data-cfasync="false" type="text/javascript">
     (function() {
       if (localStorage.getItem('jj_kitchen_exclude') === '1') return;
       var cid = "CLARITY_ID_HERE";
       if (!cid || cid === "CLARITY_ID_HERE") return;
       (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        t=l.createElement(r);t.async=1;t.setAttribute("data-cfasync","false");t.src="https://www.clarity.ms/tag/"+i;
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
       })(window, document, "clarity", "script", cid);
     })();
@@ -576,7 +576,7 @@
     <!-- قسم الأعمال بالصور والنبذات التعريفية -->
     <section class="card-sec" id="works">
       <h2 class="sec-title">أعمالنا في صيانة وتعديل المطابخ بالصور</h2>
-      <div class="work-cards">
+      <div class="work-cards" id="workCardsList">
 
         <!-- صيانة وتبديل المفصلات -->
         <article class="work-card">
@@ -777,7 +777,92 @@
     </div>
   </div>
 
-  <script>
+  <script data-cfasync="false">
+    // ==========================================
+    // قائمة إضافة الصور والنبذات الجديدة بالرقم فقط
+    // مثال عند إضافة صورة رقم 27:
+    // { num: "27", title: "عنوان الخدمة", desc: "النبذة التعريفية" },
+    // ==========================================
+    var extraGalleryItems = [
+    ];
+
+    // تكبير الصور
+    var lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'), zm = 1;
+    function openLb(s) { zm = 1; lbImg.style.transform = 'scale(1)'; lbImg.src = s; lb.classList.add('open'); }
+    document.getElementById('zIn').onclick = function() { zm = Math.min(zm + 0.4, 3); lbImg.style.transform = 'scale(' + zm + ')'; };
+    document.getElementById('zOut').onclick = function() { zm = Math.max(zm - 0.4, 1); lbImg.style.transform = 'scale(' + zm + ')'; };
+    document.getElementById('lbClose').onclick = function() { lb.classList.remove('open'); };
+
+    (function() {
+      var workCardsList = document.getElementById('workCardsList');
+      if (workCardsList && extraGalleryItems.length > 0) {
+        var autoExts = ['jpg', 'jpeg', 'png', 'webp', 'JPG', 'JPEG', 'PNG'];
+        extraGalleryItems.forEach(function(item) {
+          var card = document.createElement('article');
+          card.className = 'work-card';
+
+          var head = document.createElement('div');
+          head.className = 'work-head';
+          var h3 = document.createElement('h3');
+          h3.textContent = item.title;
+          head.appendChild(h3);
+
+          var desc = document.createElement('p');
+          desc.className = 'work-desc';
+          desc.textContent = item.desc;
+
+          var media = document.createElement('div');
+          media.className = 'work-media';
+
+          var photo = document.createElement('div');
+          photo.className = 'work-photo';
+
+          var img = document.createElement('img');
+          img.alt = item.title;
+          img.loading = 'lazy';
+
+          var hint = document.createElement('span');
+          hint.className = 'zoom-hint';
+          hint.textContent = 'اضغط للتكبير';
+
+          var baseName = String(item.num).trim();
+          if (baseName.indexOf('.') !== -1) {
+            img.src = baseName;
+            img.onerror = function() { card.style.display = 'none'; };
+          } else {
+            var extIdx = 0;
+            img.src = baseName + '.' + autoExts[0];
+            img.onerror = function() {
+              extIdx++;
+              if (extIdx < autoExts.length) {
+                img.src = baseName + '.' + autoExts[extIdx];
+              } else {
+                card.style.display = 'none';
+              }
+            };
+          }
+
+          photo.onclick = function() { openLb(img.src); };
+          photo.appendChild(img);
+          photo.appendChild(hint);
+          media.appendChild(photo);
+
+          var cta = document.createElement('a');
+          cta.className = 'work-cta';
+          cta.href = 'https://wa.me/966598720319?text=' + encodeURIComponent('السلام عليكم ورحمة الله حياك الله يا أبو هاجر أريد الاستفسار عن ' + item.title + ' وحجز عرض خصم 37% داخل جدة');
+          cta.target = '_blank';
+          cta.rel = 'noopener';
+          cta.textContent = 'اطلب الخدمة عبر واتساب ←';
+
+          card.appendChild(head);
+          card.appendChild(desc);
+          card.appendChild(media);
+          card.appendChild(cta);
+          workCardsList.appendChild(card);
+        });
+      }
+    })();
+
     document.querySelectorAll('.faq-q').forEach(function(b) {
       b.onclick = function() { b.parentElement.classList.toggle('open'); };
     });
@@ -902,15 +987,11 @@
         }).catch(function() {});
     })();
 
-    // تكبير الصور
-    var lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'), zm = 1;
-    function openLb(s) { zm = 1; lbImg.style.transform = 'scale(1)'; lbImg.src = s; lb.classList.add('open'); }
-    document.getElementById('zIn').onclick = function() { zm = Math.min(zm + 0.4, 3); lbImg.style.transform = 'scale(' + zm + ')'; };
-    document.getElementById('zOut').onclick = function() { zm = Math.max(zm - 0.4, 1); lbImg.style.transform = 'scale(' + zm + ')'; };
-    document.getElementById('lbClose').onclick = function() { lb.classList.remove('open'); };
-
-    // العداد العام والعداد السري اليومي المستقل
+    // العداد العام والعداد السري اليومي بخادمين أساسي واحتياطي
     var BASE = 15120, EX_K = 'jj_kitchen_exclude', LOC_PUB = 'jj_kitchen_pub', LOC_DAY_D = 'jj_kitchen_day_date', LOC_DAY_C = 'jj_kitchen_day_cnt';
+    var NS_PUB = 'jawharat-jeddah-kitchens-2026';
+    var NS_DAY = 'jj-kitchens-daily-2026';
+
     function isEx() { return localStorage.getItem(EX_K) === '1'; }
 
     function getRiyadhDateKey() {
@@ -937,38 +1018,79 @@
       }, 90);
     }
 
-    (function() {
+    function syncPublicCounter(shouldIncrement) {
       var savedPub = parseInt(localStorage.getItem(LOC_PUB) || '0', 10);
-      var pubUrl = isEx()
-        ? 'https://api.counterapi.dev/v1/jawharat-jeddah-kitchens-2026/visits'
-        : 'https://api.counterapi.dev/v1/jawharat-jeddah-kitchens-2026/visits/up';
-      fetch(pubUrl).then(function(r) { return r.json(); }).then(function(d) {
-        var c = (d && typeof d.count === 'number') ? d.count : savedPub;
-        localStorage.setItem(LOC_PUB, String(c));
-        animatePublic(BASE + c);
-      }).catch(function() {
-        if (!isEx()) { savedPub++; localStorage.setItem(LOC_PUB, String(savedPub)); }
-        animatePublic(BASE + savedPub);
-      });
+      var action = shouldIncrement ? 'hit' : 'get';
+      var primaryPubUrl = 'https://abacus.jasoncameron.dev/' + action + '/' + NS_PUB + '/visits?_=' + Date.now();
 
-      var todayKey = getRiyadhDateKey();
-      if (localStorage.getItem(LOC_DAY_D) !== todayKey) {
-        localStorage.setItem(LOC_DAY_D, todayKey);
+      fetch(primaryPubUrl, { cache: 'no-store', keepalive: true })
+        .then(function(r) {
+          if (r.status === 404 && !shouldIncrement) return { value: 0 };
+          if (!r.ok) throw new Error('primary_pub_err');
+          return r.json();
+        })
+        .then(function(d) {
+          var c = (d && typeof d.value === 'number') ? d.value : savedPub;
+          localStorage.setItem(LOC_PUB, String(c));
+          animatePublic(BASE + c);
+        })
+        .catch(function() {
+          var backupPubUrl = shouldIncrement
+            ? 'https://api.counterapi.dev/v1/' + NS_PUB + '/visits/up?_=' + Date.now()
+            : 'https://api.counterapi.dev/v1/' + NS_PUB + '/visits?_=' + Date.now();
+          fetch(backupPubUrl, { cache: 'no-store', keepalive: true })
+            .then(function(r) { return r.json(); })
+            .then(function(d) {
+              var c = (d && typeof d.count === 'number') ? d.count : savedPub;
+              localStorage.setItem(LOC_PUB, String(c));
+              animatePublic(BASE + c);
+            })
+            .catch(function() {
+              animatePublic(BASE + savedPub);
+            });
+        });
+    }
+
+    function syncDailyCounter(shouldIncrement) {
+      var curKey = getRiyadhDateKey();
+      if (localStorage.getItem(LOC_DAY_D) !== curKey) {
+        localStorage.setItem(LOC_DAY_D, curKey);
         localStorage.setItem(LOC_DAY_C, '0');
       }
       var savedDay = parseInt(localStorage.getItem(LOC_DAY_C) || '0', 10);
-      var dayUrl = isEx()
-        ? 'https://api.counterapi.dev/v1/jj-kitchens-daily-2026/d-' + todayKey
-        : 'https://api.counterapi.dev/v1/jj-kitchens-daily-2026/d-' + todayKey + '/up';
-      fetch(dayUrl).then(function(r) { return r.json(); }).then(function(d) {
-        var dc = (d && typeof d.count === 'number') ? d.count : savedDay;
-        localStorage.setItem(LOC_DAY_C, String(dc));
-        updateDailyUI(dc);
-      }).catch(function() {
-        if (!isEx()) { savedDay++; localStorage.setItem(LOC_DAY_C, String(savedDay)); }
-        updateDailyUI(savedDay);
-      });
-    })();
+      var action = shouldIncrement ? 'hit' : 'get';
+      var primaryDayUrl = 'https://abacus.jasoncameron.dev/' + action + '/' + NS_DAY + '/d-' + curKey + '?_=' + Date.now();
+
+      fetch(primaryDayUrl, { cache: 'no-store', keepalive: true })
+        .then(function(r) {
+          if (r.status === 404 && !shouldIncrement) return { value: 0 };
+          if (!r.ok) throw new Error('primary_day_err');
+          return r.json();
+        })
+        .then(function(d) {
+          var dc = (d && typeof d.value === 'number') ? d.value : savedDay;
+          localStorage.setItem(LOC_DAY_C, String(dc));
+          updateDailyUI(dc);
+        })
+        .catch(function() {
+          var backupDayUrl = shouldIncrement
+            ? 'https://api.counterapi.dev/v1/' + NS_DAY + '/d-' + curKey + '/up?_=' + Date.now()
+            : 'https://api.counterapi.dev/v1/' + NS_DAY + '/d-' + curKey + '?_=' + Date.now();
+          fetch(backupDayUrl, { cache: 'no-store', keepalive: true })
+            .then(function(r) { return r.json(); })
+            .then(function(d) {
+              var dc = (d && typeof d.count === 'number') ? d.count : savedDay;
+              localStorage.setItem(LOC_DAY_C, String(dc));
+              updateDailyUI(dc);
+            })
+            .catch(function() {
+              updateDailyUI(savedDay);
+            });
+        });
+    }
+
+    syncPublicCounter(!isEx());
+    syncDailyCounter(!isEx());
 
     var taps = 0, tmr;
     document.getElementById('secretTap').onclick = function() {
@@ -984,6 +1106,7 @@
         }
         updateDailyUI(parseInt(localStorage.getItem(LOC_DAY_C) || '0', 10));
         document.getElementById('secModal').classList.add('open');
+        syncDailyCounter(false);
       }
     };
     document.getElementById('exToggle').onclick = function() {
