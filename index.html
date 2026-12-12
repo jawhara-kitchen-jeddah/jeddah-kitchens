@@ -126,12 +126,12 @@
       margin-top: 2px;
     }
 
-    /* عداد الوقت والتاريخ داخل مربع العرض */
+    /* عداد الوقت داخل مربع العرض */
     .cd-row {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 7px;
-      max-width: 350px;
+      max-width: 280px;
       margin: 0 auto;
     }
     .cd-cell {
@@ -550,15 +550,14 @@
   </header>
 
   <main class="wrap">
-    <!-- مربع العرض الخاص باللون الأزرق الكحلي الملكي مع عداد الوقت والتاريخ -->
+    <!-- مربع العرض الخاص باللون الأزرق الكحلي الملكي مع عداد الوقت اليومي -->
     <section class="promo-box" id="offer">
-      <div class="promo-line-1">عرض خاص <span>خصم 37%</span> على صيانة وتعديل دواليب المطابخ بجدة</div>
+      <div class="promo-line-1">🔥 الحق عرض اليوم الخاص <span>خصم 37%</span> قبل انتهاء الوقت</div>
       <div class="promo-line-2">
-        احجز قبل نهاية يوم الاثنين <span id="nextMonDate"></span>
-        <small>واحتفظ بالخصم حتى لو كان التنفيذ لاحقاً</small>
+        احجز خدمتك الآن واستفد من الخصم الحصري لعملاء الموقع اليوم فقط
+        <small>ينتهي العرض اليوم تمام الساعة 11:59 مساءً — اتصل الآن وثبت العرض باسمك قبل إغلاق الحجز</small>
       </div>
       <div class="cd-row">
-        <div class="cd-cell"><span id="cdD">00</span><small>يوم</small></div>
         <div class="cd-cell"><span id="cdH">00</span><small>ساعة</small></div>
         <div class="cd-cell"><span id="cdM">00</span><small>دقيقة</small></div>
         <div class="cd-cell"><span id="cdS">00</span><small>ثانية</small></div>
@@ -865,22 +864,15 @@
       b.onclick = function() { b.parentElement.classList.toggle('open'); };
     });
 
-    // حساب تاريخ يوم الاثنين القادم والعداد التنازلي المتجدد كل ليلة اثنين الساعة 12 منتصف الليل بتوقيت السعودية
+    // حساب العداد التنازلي اليومي حتى الساعة 11:59:59 مساء بتوقيت السعودية والتجديد التلقائي عند منتصف الليل
     function updateOfferTimer() {
       var off = 3 * 3600000;
       var now = new Date(Date.now() + off);
-      var d = now.getUTCDay();
-      var add = (d === 1) ? 7 : ((8 - d) % 7);
-      var mon = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + add, 0, 0, 0));
-      var y = mon.getUTCFullYear();
-      var m = String(mon.getUTCMonth() + 1).padStart(2, '0');
-      var day = String(mon.getUTCDate()).padStart(2, '0');
-      document.getElementById('nextMonDate').textContent = y + '/' + m + '/' + day;
+      var endOfDay = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 23, 59, 59, 999));
 
-      var tgt = mon.getTime() - off;
+      var tgt = endOfDay.getTime() - off;
       var diff = Math.max(0, tgt - Date.now());
-      document.getElementById('cdD').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
-      document.getElementById('cdH').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+      document.getElementById('cdH').textContent = String(Math.floor(diff / 3600000)).padStart(2, '0');
       document.getElementById('cdM').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
       document.getElementById('cdS').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
     }
