@@ -44,7 +44,7 @@
       background: var(--bg);
       color: var(--txt);
       line-height: 1.65;
-      padding-bottom: 112px;
+      padding-bottom: 120px;
       overflow-x: hidden;
     }
     a { text-decoration: none; color: inherit; }
@@ -100,6 +100,33 @@
       text-align: center;
       margin-bottom: 13px;
       box-shadow: 0 6px 18px rgba(30, 58, 138, 0.18);
+    }
+    .spots-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      background: rgba(250, 204, 21, 0.16);
+      border: 1.5px solid var(--gold-300);
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 900;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .spots-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #ef4444;
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.35);
+      display: inline-block;
+      animation: dotBlink 1.3s ease-in-out infinite;
+    }
+    @keyframes dotBlink {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
     }
     .promo-line-1 {
       font-size: 1.05rem;
@@ -158,7 +185,7 @@
     .stack-btns {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 11px;
       margin-bottom: 18px;
     }
     .btn-full {
@@ -166,7 +193,7 @@
       align-items: center;
       justify-content: center;
       width: 100%;
-      padding: 14px 16px;
+      padding: 13px 16px;
       border-radius: 12px;
       font-size: 1.02rem;
       font-weight: 900;
@@ -178,8 +205,57 @@
     .btn-call-main {
       background: linear-gradient(135deg, var(--call-blue), var(--call-dark));
     }
+    .btn-call-stack {
+      flex-direction: column;
+      gap: 2px;
+      line-height: 1.25;
+      text-align: center;
+    }
+    .btn-call-title {
+      font-size: 1.06rem;
+      font-weight: 900;
+    }
+    .btn-call-num {
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: #e0f2fe;
+      letter-spacing: 0.8px;
+      direction: ltr;
+    }
+    .pulse-call {
+      animation: callPulse 1.8s ease-in-out infinite;
+    }
+    @keyframes callPulse {
+      0% {
+        transform: scale(1);
+        box-shadow: 0 4px 12px rgba(2, 132, 199, 0.28), 0 0 0 0 rgba(2, 132, 199, 0.55);
+      }
+      50% {
+        transform: scale(1.025);
+        box-shadow: 0 6px 18px rgba(2, 132, 199, 0.38), 0 0 0 10px rgba(2, 132, 199, 0);
+      }
+      100% {
+        transform: scale(1);
+        box-shadow: 0 4px 12px rgba(2, 132, 199, 0.28), 0 0 0 0 rgba(2, 132, 199, 0);
+      }
+    }
     .btn-wa-main {
       background: var(--wa-green);
+    }
+    .wa-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .wa-note {
+      text-align: center;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #15803d;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 10px;
+      padding: 6px 10px;
     }
 
     /* بطاقات الأقسام البيضاء النظيفة */
@@ -488,11 +564,19 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 12px 10px;
+      padding: 9px 8px;
       border-radius: 11px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 900;
       color: #ffffff;
+      text-align: center;
+      line-height: 1.25;
+    }
+    .dock-btn .btn-call-title {
+      font-size: 0.88rem;
+    }
+    .dock-btn .btn-call-num {
+      font-size: 0.8rem;
     }
 
     /* نافذة تكبير الصور واللوحة السرية */
@@ -552,6 +636,10 @@
   <main class="wrap">
     <!-- مربع العرض الخاص باللون الأزرق الكحلي الملكي مع عداد الوقت اليومي -->
     <section class="promo-box" id="offer">
+      <div class="spots-badge">
+        <span class="spots-dot"></span>
+        <span>باقي عميلان فقط وينتهي خصم 37% اليوم</span>
+      </div>
       <div class="promo-line-1">🔥 الحق عرض اليوم الخاص <span>خصم 37%</span> قبل انتهاء الوقت</div>
       <div class="promo-line-2">
         احجز خدمتك الآن واستفد من الخصم الحصري لعملاء الموقع اليوم فقط
@@ -566,8 +654,14 @@
 
     <!-- أزرار الاتصال والواتساب المتراصة -->
     <div class="stack-btns">
-      <a class="btn-full btn-call-main" href="tel:+966598720319">اتصال مباشر 0598720319</a>
-      <a class="btn-full btn-wa-main" href="https://wa.me/966598720319?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%88%D8%B1%D8%AD%D9%85%D8%A9%20%D8%A7%D9%84%D9%84%D9%87%20%D8%AD%D9%8A%D8%A7%D9%83%20%D8%A7%D9%84%D9%84%D9%87%20%D9%8A%D8%A7%20%D8%A3%D8%A8%D9%88%20%D9%87%D8%A7%D8%AC%D8%B1%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%B9%D8%AF%D9%8A%D9%84%20%D9%88%D8%B5%D9%8A%D8%A7%D9%86%D8%A9%20%D8%AF%D9%88%D8%A7%D9%84%D9%8A%D8%A8%20%D8%A7%D9%84%D9%85%D8%B7%D8%A7%D8%A8%D8%AE%20%D9%88%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AD%D8%AC%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%AE%D8%B5%D9%85%2037%25%20%D9%88%D8%AA%D8%AB%D8%A8%D9%8A%D8%AA%D9%87%20%D9%84%D9%84%D8%B9%D9%85%D9%84%20%D9%84%D8%A7%D8%AD%D9%82%D8%A7%20%D8%AF%D8%A7%D8%AE%D9%84%20%D8%AC%D8%AF%D8%A9" target="_blank" rel="noopener">مراسلة واتساب</a>
+      <a class="btn-full btn-call-main btn-call-stack pulse-call" href="tel:+966598720319">
+        <span class="btn-call-title">احجز موعدك الآن</span>
+        <span class="btn-call-num">0598720319</span>
+      </a>
+      <div class="wa-wrap">
+        <a class="btn-full btn-wa-main" href="https://wa.me/966598720319?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%88%D8%B1%D8%AD%D9%85%D8%A9%20%D8%A7%D9%84%D9%84%D9%87%20%D8%AD%D9%8A%D8%A7%D9%83%20%D8%A7%D9%84%D9%84%D9%87%20%D9%8A%D8%A7%20%D8%A3%D8%A8%D9%88%20%D9%87%D8%A7%D8%AC%D8%B1%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%B9%D8%AF%D9%8A%D9%84%20%D9%88%D8%B5%D9%8A%D8%A7%D9%86%D8%A9%20%D8%AF%D9%88%D8%A7%D9%84%D9%8A%D8%A8%20%D8%A7%D9%84%D9%85%D8%B7%D8%A7%D8%A8%D8%AE%20%D9%88%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AD%D8%AC%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%AE%D8%B5%D9%85%2037%25%20%D9%88%D8%AA%D8%AB%D8%A8%D9%8A%D8%AA%D9%87%20%D9%84%D9%84%D8%B9%D9%85%D9%84%20%D9%84%D8%A7%D8%AD%D9%82%D8%A7%20%D8%AF%D8%A7%D8%AE%D9%84%20%D8%AC%D8%AF%D8%A9" target="_blank" rel="noopener">أرسل صورة مطبخك</a>
+        <div class="wa-note">أرسل صورة مطبخك واحصل على السعر خلال دقيقتين</div>
+      </div>
     </div>
 
     <!-- قسم الأعمال بالصور والنبذات التعريفية -->
@@ -748,8 +842,11 @@
       <span class="views-num" id="liveViews">15120</span>
     </div>
     <div class="dock-btns">
-      <a class="dock-btn btn-wa-main" href="https://wa.me/966598720319?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%88%D8%B1%D8%AD%D9%85%D8%A9%20%D8%A7%D9%84%D9%84%D9%87%20%D8%AD%D9%8A%D8%A7%D9%83%20%D8%A7%D9%84%D9%84%D9%87%20%D9%8A%D8%A7%20%D8%A3%D8%A8%D9%88%20%D9%87%D8%A7%D8%AC%D8%B1%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%B9%D8%AF%D9%8A%D9%84%20%D9%88%D8%B5%D9%8A%D8%A7%D9%86%D8%A9%20%D8%AF%D9%88%D8%A7%D9%84%D9%8A%D8%A8%20%D8%A7%D9%84%D9%85%D8%B7%D8%A7%D8%A8%D8%AE%20%D9%88%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AD%D8%AC%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%AE%D8%B5%D9%85%2037%25%20%D9%88%D8%AA%D8%AB%D8%A8%D9%8A%D8%AA%D9%87%20%D9%84%D9%84%D8%B9%D9%85%D9%84%20%D9%84%D8%A7%D8%AD%D9%82%D8%A7%20%D8%AF%D8%A7%D8%AE%D9%84%20%D8%AC%D8%AF%D8%A9" target="_blank" rel="noopener">واتساب مباشر</a>
-      <a class="dock-btn btn-call-main" href="tel:+966598720319">اتصال 0598720319</a>
+      <a class="dock-btn btn-wa-main" href="https://wa.me/966598720319?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%88%D8%B1%D8%AD%D9%85%D8%A9%20%D8%A7%D9%84%D9%84%D9%87%20%D8%AD%D9%8A%D8%A7%D9%83%20%D8%A7%D9%84%D9%84%D9%87%20%D9%8A%D8%A7%20%D8%A3%D8%A8%D9%88%20%D9%87%D8%A7%D8%AC%D8%B1%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%B9%D8%AF%D9%8A%D9%84%20%D9%88%D8%B5%D9%8A%D8%A7%D9%86%D8%A9%20%D8%AF%D9%88%D8%A7%D9%84%D9%8A%D8%A8%20%D8%A7%D9%84%D9%85%D8%B7%D8%A7%D8%A8%D8%AE%20%D9%88%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AD%D8%AC%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%AE%D8%B5%D9%85%2037%25%20%D9%88%D8%AA%D8%AB%D8%A8%D9%8A%D8%AA%D9%87%20%D9%84%D9%84%D8%B9%D9%85%D9%84%20%D9%84%D8%A7%D8%AD%D9%82%D8%A7%20%D8%AF%D8%A7%D8%AE%D9%84%20%D8%AC%D8%AF%D8%A9" target="_blank" rel="noopener">أرسل صورة مطبخك</a>
+      <a class="dock-btn btn-call-main btn-call-stack pulse-call" href="tel:+966598720319">
+        <span class="btn-call-title">احجز موعدك الآن</span>
+        <span class="btn-call-num">0598720319</span>
+      </a>
     </div>
   </div>
 
