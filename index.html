@@ -186,7 +186,7 @@
       display: flex;
       flex-direction: column;
       gap: 11px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     .btn-full {
       display: flex;
@@ -245,7 +245,50 @@
     .wa-wrap {
       display: flex;
       flex-direction: column;
+      gap: 7px;
+    }
+    /* بطاقة إرشاد تصوير المطبخ فوق زر الواتساب */
+    .photo-guide {
+      background: #ffffff;
+      border: 1.5px solid #bbf7d0;
+      border-right: 4px solid var(--wa-green);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .photo-guide-title {
+      font-size: 0.84rem;
+      font-weight: 900;
+      color: var(--teal-950);
+      margin-bottom: 6px;
+    }
+    .photo-guide-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
       gap: 6px;
+    }
+    .pg-item {
+      background: #f0fdf4;
+      border: 1px solid #dcfce7;
+      border-radius: 8px;
+      padding: 6px 5px;
+      text-align: center;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #166534;
+      line-height: 1.35;
+    }
+    .pg-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      background: var(--wa-green);
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: 900;
+      margin-bottom: 3px;
     }
     .wa-note {
       text-align: center;
@@ -273,51 +316,214 @@
       color: var(--txt);
       padding-right: 11px;
       border-right: 4px solid var(--call-blue);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       line-height: 1.45;
     }
+    .sec-sub {
+      font-size: 0.84rem;
+      color: var(--mut);
+      font-weight: 700;
+      margin-bottom: 12px;
+      line-height: 1.55;
+    }
 
-    /* بطاقات الأعمال والنبذات التعريفية بالصور المخصصة */
+    /* المربع التفاعلي لتشخيص عطل المطبخ */
+    .diag-types {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+    .diag-type-btn {
+      background: var(--bg);
+      border: 1.5px solid var(--line);
+      color: var(--txt);
+      border-radius: 10px;
+      padding: 8px 6px;
+      font-size: 0.84rem;
+      font-weight: 900;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .diag-type-btn.active {
+      background: var(--teal-900);
+      border-color: var(--teal-900);
+      color: #ffffff;
+    }
+    .diag-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .diag-opt {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg);
+      border: 1.5px solid var(--line);
+      border-radius: 11px;
+      padding: 10px 12px;
+      cursor: pointer;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--txt);
+      user-select: none;
+      transition: all 0.15s ease;
+    }
+    .diag-opt.checked {
+      background: var(--teal-50);
+      border-color: var(--teal-800);
+      color: var(--teal-950);
+    }
+    .diag-opt input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .diag-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 2px solid #94a3b8;
+      background: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: transparent;
+      font-size: 0.82rem;
+      font-weight: 900;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+    .diag-opt.checked .diag-check {
+      background: var(--wa-green);
+      border-color: var(--wa-green);
+      color: #ffffff;
+    }
+    .diag-msg {
+      display: none;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #b91c1c;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: 9px;
+      padding: 7px 10px;
+      margin-bottom: 9px;
+    }
+    .diag-msg.show { display: block; }
+    .diag-count {
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--mut);
+      margin-top: 7px;
+    }
+
+    /* أزرار التبديل بين مطابخ الألمنيوم ومطابخ الخشب */
+    .mat-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--bg);
+      padding: 5px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      margin-bottom: 12px;
+    }
+    .mat-tab {
+      border: none;
+      background: transparent;
+      padding: 10px 8px;
+      border-radius: 9px;
+      font-size: 0.9rem;
+      font-weight: 900;
+      color: var(--mut);
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .mat-tab.active {
+      background: linear-gradient(135deg, var(--teal-900), var(--teal-800));
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(15, 76, 92, 0.2);
+    }
+    .mat-panel {
+      display: none;
+    }
+    .mat-panel.active {
+      display: block;
+    }
+    .mat-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    .mat-item {
+      background: var(--teal-50);
+      border: 1px solid #ccfbf1;
+      border-right: 4px solid var(--teal-800);
+      border-radius: 11px;
+      padding: 10px 12px;
+    }
+    .mat-item h4 {
+      font-size: 0.92rem;
+      font-weight: 900;
+      color: var(--teal-950);
+      margin-bottom: 3px;
+    }
+    .mat-item p {
+      font-size: 0.83rem;
+      color: var(--mut);
+      line-height: 1.55;
+    }
+
+    /* بطاقات الأعمال تبدأ بالصورة مع وسم نوع العمل */
     .work-cards {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 15px;
     }
     .work-card {
       background: var(--bg);
       border: 1px solid var(--line);
-      border-right: 4px solid var(--teal-800);
+      border-top: 4px solid var(--teal-800);
       border-radius: 14px;
-      padding: 14px;
+      padding: 12px;
     }
-    .work-head {
-      margin-bottom: 6px;
+    .work-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 9px;
     }
-    .work-head h3 {
-      font-size: 1rem;
+    .work-badge {
+      display: inline-block;
+      font-size: 0.74rem;
       font-weight: 900;
-      color: var(--teal-900);
+      padding: 3px 10px;
+      border-radius: 999px;
+      color: #ffffff;
     }
-    .work-desc {
-      font-size: 0.87rem;
-      color: var(--mut);
-      line-height: 1.65;
-      margin-bottom: 10px;
-    }
+    .badge-maint { background: var(--teal-800); }
+    .badge-mod { background: var(--navy-900); }
+    .badge-renew { background: #b45309; }
     .work-media {
       display: flex;
       align-items: center;
       gap: 10px;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
     .work-photo {
       width: 100%;
       border-radius: 11px;
       overflow: hidden;
       border: 1px solid var(--line);
-      position: relative;
       cursor: pointer;
       flex-shrink: 0;
       scroll-snap-align: start;
@@ -333,16 +539,26 @@
       object-fit: contain;
       display: block;
     }
-    .zoom-hint {
-      position: absolute;
-      bottom: 8px;
-      right: 8px;
-      background: rgba(8, 51, 68, 0.88);
+    .zoom-bar {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: var(--teal-950);
       color: #ffffff;
-      font-size: 0.72rem;
+      font-size: 0.73rem;
       font-weight: 800;
-      padding: 3px 9px;
+      padding: 5px 8px;
+    }
+    .swipe-hint {
+      text-align: center;
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--teal-900);
+      background: var(--teal-50);
+      border: 1px dashed #99f6e4;
       border-radius: 8px;
+      padding: 4px 8px;
+      margin-bottom: 9px;
     }
     .work-wait {
       width: 100%;
@@ -355,11 +571,32 @@
       font-weight: 800;
       color: var(--mut);
     }
-    .work-cta {
-      display: inline-block;
-      font-size: 0.85rem;
+    .work-head {
+      margin-top: 2px;
+      margin-bottom: 5px;
+    }
+    .work-head h3 {
+      font-size: 1rem;
       font-weight: 900;
-      color: var(--navy-800);
+      color: var(--teal-900);
+    }
+    .work-desc {
+      font-size: 0.87rem;
+      color: var(--mut);
+      line-height: 1.65;
+      margin-bottom: 10px;
+    }
+    .work-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      color: #166534;
+      font-size: 0.84rem;
+      font-weight: 900;
+      padding: 8px 13px;
+      border-radius: 10px;
     }
 
     /* صندوق توفر جميع إكسسوارات المطبخ */
@@ -381,6 +618,60 @@
       font-size: 0.86rem;
       color: var(--txt);
       line-height: 1.65;
+    }
+
+    /* جدول مقارنة بين الصيانة وتفصيل مطبخ جديد */
+    .cmp-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+    }
+    .cmp-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+      text-align: right;
+    }
+    .cmp-table th {
+      padding: 10px 8px;
+      font-weight: 900;
+      border-bottom: 2px solid var(--line);
+    }
+    .cmp-table th.col-label {
+      background: var(--bg);
+      color: var(--txt);
+      width: 24%;
+    }
+    .cmp-table th.col-fix {
+      background: var(--teal-900);
+      color: #ffffff;
+      width: 40%;
+    }
+    .cmp-table th.col-new {
+      background: #e2e8f0;
+      color: #334155;
+      width: 36%;
+    }
+    .cmp-table td {
+      padding: 9px 8px;
+      border-bottom: 1px solid var(--line);
+      line-height: 1.5;
+      vertical-align: top;
+    }
+    .cmp-table tr:last-child td { border-bottom: none; }
+    .cmp-table td.td-label {
+      font-weight: 900;
+      color: var(--teal-950);
+      background: #f8fafc;
+    }
+    .cmp-table td.td-fix {
+      font-weight: 800;
+      color: #166534;
+      background: #f0fdf4;
+    }
+    .cmp-table td.td-new {
+      color: var(--mut);
+      background: #ffffff;
     }
 
     /* الخدمات الإضافية */
@@ -413,65 +704,101 @@
       color: var(--navy-800);
     }
 
-    /* التعليقات ثابتة وتتحرك بإصبعك يمينا ويسارا في حلقة دائرية بلا نهاية */
-    .rev-hint {
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: var(--mut);
-      margin-bottom: 10px;
-    }
-    .rev-viewport {
-      direction: ltr;
-      overflow-x: auto;
-      width: 100%;
-      padding: 2px 0 6px;
-      scrollbar-width: none;
-      -ms-overflow-style: none;
-      -webkit-overflow-scrolling: touch;
-      cursor: grab;
-      scroll-behavior: auto;
-    }
-    .rev-viewport::-webkit-scrollbar {
-      display: none;
-    }
-    .rev-track {
+    /* قسم الآراء الجديد بملخص علوي وزر عرض المزيد وأسماء عربية موحدة */
+    .rev-summary {
+      background: linear-gradient(135deg, var(--teal-950), var(--teal-900));
+      color: #ffffff;
+      border-radius: 13px;
+      padding: 13px 14px;
       display: flex;
-      gap: 12px;
-      width: max-content;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 13px;
+    }
+    .rev-sum-title {
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: var(--gold-300);
+    }
+    .rev-sum-sub {
+      font-size: 0.78rem;
+      color: #e2e8f0;
+      font-weight: 700;
+    }
+    .rev-sum-stars {
+      text-align: left;
+      flex-shrink: 0;
+    }
+    .rev-sum-stars span {
+      display: block;
+      color: var(--gold-400);
+      font-size: 1rem;
+      letter-spacing: 1px;
+    }
+    .rev-sum-stars small {
+      display: block;
+      font-size: 0.74rem;
+      color: #cbd5e1;
+      font-weight: 800;
+    }
+    .rev-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
     .rev-card {
-      direction: rtl;
-      width: 268px;
       background: var(--bg);
       border: 1px solid var(--line);
       border-radius: 13px;
       padding: 13px;
-      flex-shrink: 0;
-      user-select: none;
+    }
+    .rev-card.rev-hidden {
+      display: none;
     }
     .rev-head {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 10px;
       margin-bottom: 7px;
     }
     .rev-av {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
-      object-fit: cover;
       flex-shrink: 0;
-      border: 2px solid var(--teal-800);
-      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 1.02rem;
+      font-weight: 900;
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14);
     }
     .rev-name {
       font-size: 0.9rem;
       font-weight: 900;
       color: var(--teal-900);
       display: block;
+      line-height: 1.3;
     }
     .rev-stars { color: #eab308; font-size: 0.82rem; }
     .rev-txt { font-size: 0.84rem; color: var(--mut); line-height: 1.6; }
+    .btn-more-rev {
+      display: block;
+      width: 100%;
+      margin-top: 12px;
+      background: #ffffff;
+      border: 1.5px solid var(--teal-900);
+      color: var(--teal-900);
+      border-radius: 11px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      font-weight: 900;
+      cursor: pointer;
+      font-family: inherit;
+    }
 
     /* الأسئلة الشائعة */
     .faq-item {
@@ -494,6 +821,7 @@
       align-items: center;
       gap: 10px;
       cursor: pointer;
+      font-family: inherit;
     }
     .faq-a {
       display: none;
@@ -652,117 +980,212 @@
       </div>
     </section>
 
-    <!-- أزرار الاتصال والواتساب المتراصة -->
+    <!-- أزرار الاتصال والواتساب المتراصة مع بطاقة إرشاد التصوير -->
     <div class="stack-btns">
       <a class="btn-full btn-call-main btn-call-stack pulse-call" href="tel:+966598720319">
         <span class="btn-call-title">احجز موعدك الآن</span>
         <span class="btn-call-num">0598720319</span>
       </a>
       <div class="wa-wrap">
+        <div class="photo-guide">
+          <div class="photo-guide-title">لتسعير أسرع وأدق أرسل لنا عبر واتساب</div>
+          <div class="photo-guide-grid">
+            <div class="pg-item"><span class="pg-num">1</span><br>صورة كاملة للدولاب</div>
+            <div class="pg-item"><span class="pg-num">2</span><br>صورة قريبة للعطل</div>
+            <div class="pg-item"><span class="pg-num">3</span><br>نوعه ألمنيوم أو خشب</div>
+          </div>
+        </div>
         <a class="btn-full btn-wa-main" href="https://wa.me/966598720319?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%88%D8%B1%D8%AD%D9%85%D8%A9%20%D8%A7%D9%84%D9%84%D9%87%20%D8%AD%D9%8A%D8%A7%D9%83%20%D8%A7%D9%84%D9%84%D9%87%20%D9%8A%D8%A7%20%D8%A3%D8%A8%D9%88%20%D9%87%D8%A7%D8%AC%D8%B1%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%B9%D8%AF%D9%8A%D9%84%20%D9%88%D8%B5%D9%8A%D8%A7%D9%86%D8%A9%20%D8%AF%D9%88%D8%A7%D9%84%D9%8A%D8%A8%20%D8%A7%D9%84%D9%85%D8%B7%D8%A7%D8%A8%D8%AE%20%D9%88%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AD%D8%AC%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%AE%D8%B5%D9%85%2037%25%20%D9%88%D8%AA%D8%AB%D8%A8%D9%8A%D8%AA%D9%87%20%D9%84%D9%84%D8%B9%D9%85%D9%84%20%D9%84%D8%A7%D8%AD%D9%82%D8%A7%20%D8%AF%D8%A7%D8%AE%D9%84%20%D8%AC%D8%AF%D8%A9" target="_blank" rel="noopener">أرسل صورة مطبخك</a>
         <div class="wa-note">أرسل صورة مطبخك واحصل على السعر خلال دقيقتين</div>
       </div>
     </div>
 
-    <!-- قسم الأعمال بالصور والنبذات التعريفية -->
+    <!-- المربع التفاعلي لتشخيص عطل المطبخ -->
+    <section class="card-sec" id="diagnose">
+      <h2 class="sec-title">حدد مشكلة مطبخك وأرسلها فورا</h2>
+      <p class="sec-sub">اختر نوع مطبخك ثم علم على الأعطال المطلوبة لتفتح لك رسالة واتساب جاهزة</p>
+
+      <div class="diag-types" id="diagTypes">
+        <button type="button" class="diag-type-btn active" data-type="ألمنيوم">مطبخ ألمنيوم</button>
+        <button type="button" class="diag-type-btn" data-type="خشب">مطبخ خشب</button>
+        <button type="button" class="diag-type-btn" data-type="غير محدد">غير متأكد</button>
+      </div>
+
+      <div class="diag-list" id="diagList">
+        <label class="diag-opt"><input type="checkbox" value="أبواب ساقطة وتحتاج وزنية"><span class="diag-check">✓</span><span>أبواب ساقطة وتحتاج وزنية</span></label>
+        <label class="diag-opt"><input type="checkbox" value="تغيير مفصلات هيدروليك أو بستم"><span class="diag-check">✓</span><span>تغيير مفصلات هيدروليك أو بستم</span></label>
+        <label class="diag-opt"><input type="checkbox" value="إصلاح أو تغيير سحابات وأدراج عالقة"><span class="diag-check">✓</span><span>إصلاح أو تغيير سحابات وأدراج عالقة</span></label>
+        <label class="diag-opt"><input type="checkbox" value="تعديل وقص مكان غسالة الصحون"><span class="diag-check">✓</span><span>تعديل وقص مكان غسالة الصحون</span></label>
+        <label class="diag-opt"><input type="checkbox" value="تحويل الدولاب الاستيل إلى دواليب وأرفف"><span class="diag-check">✓</span><span>تحويل الدولاب الاستيل إلى دواليب وأرفف</span></label>
+        <label class="diag-opt"><input type="checkbox" value="تغيير قطعة الفورمايكا التالفة تحت المغسلة"><span class="diag-check">✓</span><span>تغيير قطعة الفورمايكا التالفة تحت المغسلة</span></label>
+        <label class="diag-opt"><input type="checkbox" value="تغيير لون واجهات الفورمايكا"><span class="diag-check">✓</span><span>تغيير لون واجهات الفورمايكا</span></label>
+        <label class="diag-opt"><input type="checkbox" value="تغيير مغسلة المطبخ من رخام إلى ستيل"><span class="diag-check">✓</span><span>تغيير مغسلة المطبخ من رخام إلى ستيل</span></label>
+        <label class="diag-opt"><input type="checkbox" value="تعديل وإعادة تركيب دواليب المطبخ الحالية"><span class="diag-check">✓</span><span>تعديل وإعادة تركيب دواليب المطبخ الحالية</span></label>
+      </div>
+
+      <div class="diag-msg" id="diagMsg">يرجى تحديد مشكلة واحدة على الأقل قبل الإرسال</div>
+      <a class="btn-full btn-wa-main" id="diagSendBtn" href="#" target="_blank" rel="noopener">إرسال الاختيارات عبر واتساب</a>
+      <div class="diag-count" id="diagCount">لم يتم تحديد أي خيار بعد</div>
+    </section>
+
+    <!-- أزرار التبديل بين مطابخ الألمنيوم ومطابخ الخشب -->
+    <section class="card-sec" id="materials">
+      <h2 class="sec-title">حلول الصيانة حسب نوع مطبخك</h2>
+      <div class="mat-tabs">
+        <button type="button" class="mat-tab active" data-mat="alu">مطابخ الألمنيوم</button>
+        <button type="button" class="mat-tab" data-mat="wood">مطابخ الخشب</button>
+      </div>
+
+      <div class="mat-panel active" id="panel-alu">
+        <div class="mat-grid">
+          <div class="mat-item">
+            <h4>مفصلات هيدروليك ومساعدات بستم</h4>
+            <p>استبدال المفصلات المرتخية والصدئة بقطع أصلية مقاومة للرطوبة لإغلاق ناعم وثابت للأبواب العلوية والسفلية</p>
+          </div>
+          <div class="mat-item">
+            <h4>سحابات رمان للأدراج الثقيلة</h4>
+            <p>تبديل المجاري التالفة بسحابات تتحمل الأوزان وتمنع تعليق أو ميلان الأدراج الكبيرة</p>
+          </div>
+          <div class="mat-item">
+            <h4>تعديل المقاسات وقص غسالة الصحون</h4>
+            <p>تعديل هيكل الألمنيوم وقص الرخام بدقة لتجهيز مكان غسالة الصحون أو تحويل الدولاب الاستيل إلى أرفف منظمة</p>
+          </div>
+          <div class="mat-item">
+            <h4>تثبيت الدواليب وتبديل الإكسسوارات</h4>
+            <p>تقوية زوايا التثبيت وتبديل الأرجل والمقابض وتجديد الواجهات القديمة بألوان فورمايكا عصرية</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mat-panel" id="panel-wood">
+        <div class="mat-grid">
+          <div class="mat-item">
+            <h4>استبدال الفورمايكا التالفة تحت المغسلة</h4>
+            <p>إزالة الألواح المنتفخة من الماء والرطوبة وتركيب ألواح جديدة مقاومة للرطوبة مع تقوية قاعدة الدولاب</p>
+          </div>
+          <div class="mat-item">
+            <h4>تغيير لون الفورمايكا للواجهات</h4>
+            <p>تجديد شكل الأبواب والواجهات الخشبية بألوان حديثة دون الحاجة لتفصيل مطبخ جديد</p>
+          </div>
+          <div class="mat-item">
+            <h4>وزن الأبواب الساقطة والمفصلات</h4>
+            <p>معالجة أماكن البراغي المتآكلة في الخشب وتركيب مفصلات هيدروليك وبستم مع وزنية دقيقة للأبواب</p>
+          </div>
+          <div class="mat-item">
+            <h4>إصلاح الأدراج وتعديل فتحات الأجهزة</h4>
+            <p>تبديل سحابات الأدراج الخشبية العالقة وتجهيز فتحات الفرن وغسالة الصحون وإعادة التركيب بعد التعديل</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- قسم الأعمال بالصور تبدأ بالصورة الكاملة ثم العنوان والنبذة -->
     <section class="card-sec" id="works">
       <h2 class="sec-title">أعمالنا في صيانة وتعديل المطابخ بالصور</h2>
       <div class="work-cards" id="workCardsList">
 
         <!-- صيانة وتبديل المفصلات -->
         <article class="work-card">
+          <div class="work-top"><span class="work-badge badge-maint">صيانة</span></div>
+          <div class="work-media" id="slotMedia20">
+            <div class="work-wait">جاري تحميل صور صيانة المفصلات</div>
+          </div>
           <div class="work-head">
             <h3>صيانة وتبديل المفصلات</h3>
           </div>
           <p class="work-desc">فك المفصلات القديمة والتالفة وتركيب مفصلات هيدروليك وبستم أصلية ناعمة الإغلاق مع ضبط وزنية الأبواب الساقطة واستقامتها لتغلق بإحكام وهدوء تام</p>
-          <div class="work-media" id="slotMedia20">
-            <div class="work-wait">جاري تحميل صور صيانة المفصلات</div>
-          </div>
-          <a class="work-cta" href="https://wa.me/966598720319?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%88%D8%B1%D8%AD%D9%85%D8%A9%20%D8%A7%D9%84%D9%84%D9%87%20%D8%AD%D9%8A%D8%A7%D9%83%20%D8%A7%D9%84%D9%84%D9%87%20%D9%8A%D8%A7%20%D8%A3%D8%A8%D9%88%20%D9%87%D8%A7%D8%AC%D8%B1%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%B9%D8%AF%D9%8A%D9%84%20%D9%88%D8%B5%D9%8A%D8%A7%D9%86%D8%A9%20%D8%AF%D9%88%D8%A7%D9%84%D9%8A%D8%A8%20%D8%A7%D9%84%D9%85%D8%B7%D8%A7%D8%A8%D8%AE%20%D9%88%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AD%D8%AC%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%AE%D8%B5%D9%85%2037%25%20%D9%88%D8%AA%D8%AB%D8%A8%D9%8A%D8%AA%D9%87%20%D9%84%D9%84%D8%B9%D9%85%D9%84%20%D9%84%D8%A7%D8%AD%D9%82%D8%A7%20%D8%AF%D8%A7%D8%AE%D9%84%20%D8%AC%D8%AF%D8%A9" target="_blank" rel="noopener">اطلب صيانة المفصلات عبر واتساب ←</a>
+          <a class="work-cta" href="https://wa.me/966598720319?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%88%D8%B1%D8%AD%D9%85%D8%A9%20%D8%A7%D9%84%D9%84%D9%87%20%D8%AD%D9%8A%D8%A7%D9%83%20%D8%A7%D9%84%D9%84%D9%87%20%D9%8A%D8%A7%20%D8%A3%D8%A8%D9%88%20%D9%87%D8%A7%D8%AC%D8%B1%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B5%D9%8A%D8%A7%D9%86%D8%A9%20%D9%88%D8%AA%D8%A8%D8%AF%D9%8A%D9%84%20%D8%A7%D9%84%D9%85%D9%81%D8%B5%D9%84%D8%A7%D8%AA%20%D9%88%D8%AD%D8%AC%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%AE%D8%B5%D9%85%2037%25%20%D8%AF%D8%A7%D8%AE%D9%84%20%D8%AC%D8%AF%D8%A9" target="_blank" rel="noopener">اطلب صيانة المفصلات عبر واتساب ←</a>
         </article>
 
         <!-- تعديل وقص مكان غسالة الصحون -->
         <article class="work-card">
+          <div class="work-top"><span class="work-badge badge-mod">تعديل</span></div>
+          <div class="work-media" id="slotMedia21">
+            <div class="work-wait">جاري تحميل صور تعديل مكان غسالة الصحون</div>
+          </div>
           <div class="work-head">
             <h3>تعديل وقص مكان غسالة الصحون</h3>
           </div>
           <p class="work-desc">فك الدرف وتعديل هيكل الدولاب وقص الرخام بالمقاس الدقيق المناسب لغسالة الصحون مع تشطيب الحواف وتجهيز التوصيلات بشكل نظيف ومرتب</p>
-          <div class="work-media" id="slotMedia21">
-            <div class="work-wait">جاري تحميل صور تعديل مكان غسالة الصحون</div>
-          </div>
-          <a class="work-cta" href="https://wa.me/966598720319?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%88%D8%B1%D8%AD%D9%85%D8%A9%20%D8%A7%D9%84%D9%84%D9%87%20%D8%AD%D9%8A%D8%A7%D9%83%20%D8%A7%D9%84%D9%84%D9%87%20%D9%8A%D8%A7%20%D8%A3%D8%A8%D9%88%20%D9%87%D8%A7%D8%AC%D8%B1%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%B9%D8%AF%D9%8A%D9%84%20%D9%88%D8%B5%D9%8A%D8%A7%D9%86%D8%A9%20%D8%AF%D9%88%D8%A7%D9%84%D9%8A%D8%A8%20%D8%A7%D9%84%D9%85%D8%B7%D8%A7%D8%A8%D8%AE%20%D9%88%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AD%D8%AC%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%AE%D8%B5%D9%85%2037%25%20%D9%88%D8%AA%D8%AB%D8%A8%D9%8A%D8%AA%D9%87%20%D9%84%D9%84%D8%B9%D9%85%D9%84%20%D9%84%D8%A7%D8%AD%D9%82%D8%A7%20%D8%AF%D8%A7%D8%AE%D9%84%20%D8%AC%D8%AF%D8%A9" target="_blank" rel="noopener">اطلب تجهيز مكان غسالة الصحون عبر واتساب ←</a>
+          <a class="work-cta" href="https://wa.me/966598720319?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%88%D8%B1%D8%AD%D9%85%D8%A9%20%D8%A7%D9%84%D9%84%D9%87%20%D8%AD%D9%8A%D8%A7%D9%83%20%D8%A7%D9%84%D9%84%D9%87%20%D9%8A%D8%A7%20%D8%A3%D8%A8%D9%88%20%D9%87%D8%A7%D8%AC%D8%B1%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%B9%D8%AF%D9%8A%D9%84%20%D9%88%D9%82%D8%B5%20%D9%85%D9%83%D8%A7%D9%86%20%D8%BA%D8%B3%D8%A7%D9%84%D8%A9%20%D8%A7%D9%84%D8%B5%D8%AD%D9%88%D9%86%20%D9%88%D8%AD%D8%AC%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%AE%D8%B5%D9%85%2037%25%20%D8%AF%D8%A7%D8%AE%D9%84%20%D8%AC%D8%AF%D8%A9" target="_blank" rel="noopener">اطلب تجهيز مكان غسالة الصحون عبر واتساب ←</a>
         </article>
 
         <!-- تغيير الدولاب الاستيل إلى دواليب وأرفف -->
         <article class="work-card">
+          <div class="work-top"><span class="work-badge badge-mod">تعديل</span></div>
+          <div class="work-media" id="slotMedia22">
+            <div class="work-wait">جاري تحميل صور تحويل الدولاب الاستيل</div>
+          </div>
           <div class="work-head">
             <h3>تغيير الدولاب الاستيل إلى دواليب وأرفف</h3>
           </div>
           <p class="work-desc">تعديل وتفصيل الدولاب الاستيل وتقسيمه وتحويله إلى دواليب وأرفف متينة ومنظمة تتحمل الأوزان وتستغل المساحة بالكامل لترتيب أدوات المطبخ</p>
-          <div class="work-media" id="slotMedia22">
-            <div class="work-wait">جاري تحميل صور تحويل الدولاب الاستيل</div>
-          </div>
-          <a class="work-cta" href="https://wa.me/966598720319?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%88%D8%B1%D8%AD%D9%85%D8%A9%20%D8%A7%D9%84%D9%84%D9%87%20%D8%AD%D9%8A%D8%A7%D9%83%20%D8%A7%D9%84%D9%84%D9%87%20%D9%8A%D8%A7%20%D8%A3%D8%A8%D9%88%20%D9%87%D8%A7%D8%AC%D8%B1%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%B9%D8%AF%D9%8A%D9%84%20%D9%88%D8%B5%D9%8A%D8%A7%D9%86%D8%A9%20%D8%AF%D9%88%D8%A7%D9%84%D9%8A%D8%A8%20%D8%A7%D9%84%D9%85%D8%B7%D8%A7%D8%A8%D8%AE%20%D9%88%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AD%D8%AC%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%AE%D8%B5%D9%85%2037%25%20%D9%88%D8%AA%D8%AB%D8%A8%D9%8A%D8%AA%D9%87%20%D9%84%D9%84%D8%B9%D9%85%D9%84%20%D9%84%D8%A7%D8%AD%D9%82%D8%A7%20%D8%AF%D8%A7%D8%AE%D9%84%20%D8%AC%D8%AF%D8%A9" target="_blank" rel="noopener">اطلب تحويل الدولاب الاستيل عبر واتساب ←</a>
+          <a class="work-cta" href="https://wa.me/966598720319?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%88%D8%B1%D8%AD%D9%85%D8%A9%20%D8%A7%D9%84%D9%84%D9%87%20%D8%AD%D9%8A%D8%A7%D9%83%20%D8%A7%D9%84%D9%84%D9%87%20%D9%8A%D8%A7%20%D8%A3%D8%A8%D9%88%20%D9%87%D8%A7%D8%AC%D8%B1%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%BA%D9%8A%D9%8A%D8%B1%20%D8%A7%D9%84%D8%AF%D9%88%D9%84%D8%A7%D8%A8%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%8A%D9%84%20%D8%A5%D9%84%D9%89%20%D8%AF%D9%88%D8%A7%D9%84%D9%8A%D8%A8%20%D9%88%D8%A3%D8%B1%D9%81%D9%81%20%D9%88%D8%AD%D8%AC%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%AE%D8%B5%D9%85%2037%25%20%D8%AF%D8%A7%D8%AE%D9%84%20%D8%AC%D8%AF%D8%A9" target="_blank" rel="noopener">اطلب تحويل الدولاب الاستيل عبر واتساب ←</a>
         </article>
 
         <!-- تغيير قطعة الفورمايكا التالفة تحت المغسلة -->
         <article class="work-card">
+          <div class="work-top"><span class="work-badge badge-maint">صيانة</span></div>
+          <div class="work-media" id="slotMedia23">
+            <div class="work-wait">جاري تحميل صور تغيير الفورمايكا التالفة</div>
+          </div>
           <div class="work-head">
             <h3>تغيير قطعة الفورمايكا التالفة تحت المغسلة</h3>
           </div>
           <p class="work-desc">إزالة ألواح الفورمايكا المتضررة والمنتفخة من الرطوبة تحت حوض الغسيل واستبدالها بألواح جديدة مقاومة للرطوبة والماء مع تقوية قاعدة الدولاب وعزلها بالكامل</p>
-          <div class="work-media" id="slotMedia23">
-            <div class="work-wait">جاري تحميل صور تغيير الفورمايكا التالفة</div>
-          </div>
-          <a class="work-cta" href="https://wa.me/966598720319?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%88%D8%B1%D8%AD%D9%85%D8%A9%20%D8%A7%D9%84%D9%84%D9%87%20%D8%AD%D9%8A%D8%A7%D9%83%20%D8%A7%D9%84%D9%84%D9%87%20%D9%8A%D8%A7%20%D8%A3%D8%A8%D9%88%20%D9%87%D8%A7%D8%AC%D8%B1%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%B9%D8%AF%D9%8A%D9%84%20%D9%88%D8%B5%D9%8A%D8%A7%D9%86%D8%A9%20%D8%AF%D9%88%D8%A7%D9%84%D9%8A%D8%A8%20%D8%A7%D9%84%D9%85%D8%B7%D8%A7%D8%A8%D8%AE%20%D9%88%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AD%D8%AC%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%AE%D8%B5%D9%85%2037%25%20%D9%88%D8%AA%D8%AB%D8%A8%D9%8A%D8%AA%D9%87%20%D9%84%D9%84%D8%B9%D9%85%D9%84%20%D9%84%D8%A7%D8%AD%D9%82%D8%A7%20%D8%AF%D8%A7%D8%AE%D9%84%20%D8%AC%D8%AF%D8%A9" target="_blank" rel="noopener">اطلب تغيير الفورمايكا التالفة عبر واتساب ←</a>
+          <a class="work-cta" href="https://wa.me/966598720319?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%88%D8%B1%D8%AD%D9%85%D8%A9%20%D8%A7%D9%84%D9%84%D9%87%20%D8%AD%D9%8A%D8%A7%D9%83%20%D8%A7%D9%84%D9%84%D9%87%20%D9%8A%D8%A7%20%D8%A3%D8%A8%D9%88%20%D9%87%D8%A7%D8%AC%D8%B1%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%BA%D9%8A%D9%8A%D8%B1%20%D9%82%D8%B7%D8%B9%D8%A9%20%D8%A7%D9%84%D9%81%D9%88%D8%B1%D9%85%D8%A7%D9%8A%D9%83%D8%A7%20%D8%A7%D9%84%D8%AA%D8%A7%D9%84%D9%81%D8%A9%20%D8%AA%D8%AD%D8%AA%20%D8%A7%D9%84%D9%85%D8%BA%D8%B3%D9%84%D8%A9%20%D9%88%D8%AD%D8%AC%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%AE%D8%B5%D9%85%2037%25%20%D8%AF%D8%A7%D8%AE%D9%84%20%D8%AC%D8%AF%D8%A9" target="_blank" rel="noopener">اطلب تغيير الفورمايكا التالفة عبر واتساب ←</a>
         </article>
 
         <!-- تغيير لون المطبخ من الفورمايكا القديم إلى الحديث -->
         <article class="work-card">
+          <div class="work-top"><span class="work-badge badge-renew">تجديد واجهة</span></div>
+          <div class="work-media" id="slotMedia24">
+            <div class="work-wait">جاري تحميل صور تجديد لون الفورمايكا</div>
+          </div>
           <div class="work-head">
             <h3>تغيير لون المطبخ من الفورمايكا القديم إلى الحديث</h3>
           </div>
           <p class="work-desc">تجديد واجهات وأبواب المطبخ بالكامل وتغيير لون الفورمايكا القديم بألوان فورمايكا حديثة وعصرية تمنح مطبخك مظهرا جديدا بالكامل دون تكلفة تغيير الهيكل</p>
-          <div class="work-media" id="slotMedia24">
-            <div class="work-wait">جاري تحميل صور تجديد لون الفورمايكا</div>
-          </div>
-          <a class="work-cta" href="https://wa.me/966598720319?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%88%D8%B1%D8%AD%D9%85%D8%A9%20%D8%A7%D9%84%D9%84%D9%87%20%D8%AD%D9%8A%D8%A7%D9%83%20%D8%A7%D9%84%D9%84%D9%87%20%D9%8A%D8%A7%20%D8%A3%D8%A8%D9%88%20%D9%87%D8%A7%D8%AC%D8%B1%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%B9%D8%AF%D9%8A%D9%84%20%D9%88%D8%B5%D9%8A%D8%A7%D9%86%D8%A9%20%D8%AF%D9%88%D8%A7%D9%84%D9%8A%D8%A8%20%D8%A7%D9%84%D9%85%D8%B7%D8%A7%D8%A8%D8%AE%20%D9%88%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AD%D8%AC%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%AE%D8%B5%D9%85%2037%25%20%D9%88%D8%AA%D8%AB%D8%A8%D9%8A%D8%AA%D9%87%20%D9%84%D9%84%D8%B9%D9%85%D9%84%20%D9%84%D8%A7%D8%AD%D9%82%D8%A7%20%D8%AF%D8%A7%D8%AE%D9%84%20%D8%AC%D8%AF%D8%A9" target="_blank" rel="noopener">اطلب تجديد لون الفورمايكا عبر واتساب ←</a>
+          <a class="work-cta" href="https://wa.me/966598720319?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%88%D8%B1%D8%AD%D9%85%D8%A9%20%D8%A7%D9%84%D9%84%D9%87%20%D8%AD%D9%8A%D8%A7%D9%83%20%D8%A7%D9%84%D9%84%D9%87%20%D9%8A%D8%A7%20%D8%A3%D8%A8%D9%88%20%D9%87%D8%A7%D8%AC%D8%B1%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%BA%D9%8A%D9%8A%D8%B1%20%D9%84%D9%88%D9%86%20%D8%A7%D9%84%D9%85%D8%B7%D8%A8%D8%AE%20%D9%85%D9%86%20%D8%A7%D9%84%D9%81%D9%88%D8%B1%D9%85%D8%A7%D9%8A%D9%83%D8%A7%20%D8%A7%D9%84%D9%82%D8%AF%D9%8A%D9%85%20%D8%A5%D9%84%D9%89%20%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%20%D9%88%D8%AD%D8%AC%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%AE%D8%B5%D9%85%2037%25%20%D8%AF%D8%A7%D8%AE%D9%84%20%D8%AC%D8%AF%D8%A9" target="_blank" rel="noopener">اطلب تجديد لون الفورمايكا عبر واتساب ←</a>
         </article>
 
         <!-- تغيير وإصلاح السحابات والأدراج -->
         <article class="work-card">
+          <div class="work-top"><span class="work-badge badge-maint">صيانة</span></div>
+          <div class="work-media" id="slotMedia25">
+            <div class="work-wait">جاري تحميل صور السحابات والأدراج</div>
+          </div>
           <div class="work-head">
             <h3>تغيير وإصلاح السحابات والأدراج</h3>
           </div>
           <p class="work-desc">فك الأدراج العالقة أو الساقطة وإزالة المجاري التالفة وتركيب سحابات رمان أصلية عالية التحمل مع ضبط المقاسات والوزنية لتعمل الأدراج بسلاسة تامة</p>
-          <div class="work-media" id="slotMedia25">
-            <div class="work-wait">جاري تحميل صور السحابات والأدراج</div>
-          </div>
-          <a class="work-cta" href="https://wa.me/966598720319?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%88%D8%B1%D8%AD%D9%85%D8%A9%20%D8%A7%D9%84%D9%84%D9%87%20%D8%AD%D9%8A%D8%A7%D9%83%20%D8%A7%D9%84%D9%84%D9%87%20%D9%8A%D8%A7%20%D8%A3%D8%A8%D9%88%20%D9%87%D8%A7%D8%AC%D8%B1%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%B9%D8%AF%D9%8A%D9%84%20%D9%88%D8%B5%D9%8A%D8%A7%D9%86%D8%A9%20%D8%AF%D9%88%D8%A7%D9%84%D9%8A%D8%A8%20%D8%A7%D9%84%D9%85%D8%B7%D8%A7%D8%A8%D8%AE%20%D9%88%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AD%D8%AC%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%AE%D8%B5%D9%85%2037%25%20%D9%88%D8%AA%D8%AB%D8%A8%D9%8A%D8%AA%D9%87%20%D9%84%D9%84%D8%B9%D9%85%D9%84%20%D9%84%D8%A7%D8%AD%D9%82%D8%A7%20%D8%AF%D8%A7%D8%AE%D9%84%20%D8%AC%D8%AF%D8%A9" target="_blank" rel="noopener">اطلب تغيير السحابات والأدراج عبر واتساب ←</a>
+          <a class="work-cta" href="https://wa.me/966598720319?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%88%D8%B1%D8%AD%D9%85%D8%A9%20%D8%A7%D9%84%D9%84%D9%87%20%D8%AD%D9%8A%D8%A7%D9%83%20%D8%A7%D9%84%D9%84%D9%87%20%D9%8A%D8%A7%20%D8%A3%D8%A8%D9%88%20%D9%87%D8%A7%D8%AC%D8%B1%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%BA%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A5%D8%B5%D9%84%D8%A7%D8%AD%20%D8%A7%D9%84%D8%B3%D8%AD%D8%A7%D8%A8%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D8%A3%D8%AF%D8%B1%D8%A7%D8%AC%20%D9%88%D8%AD%D8%AC%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%AE%D8%B5%D9%85%2037%25%20%D8%AF%D8%A7%D8%AE%D9%84%20%D8%AC%D8%AF%D8%A9" target="_blank" rel="noopener">اطلب تغيير السحابات والأدراج عبر واتساب ←</a>
         </article>
 
         <!-- تغيير مغسلة المطبخ من رخام إلى ستيل -->
         <article class="work-card">
+          <div class="work-top"><span class="work-badge badge-mod">تعديل</span></div>
+          <div class="work-media" id="slotMedia26">
+            <div class="work-wait">جاري تحميل صور تغيير المغسلة إلى ستيل</div>
+          </div>
           <div class="work-head">
             <h3>تغيير مغسلة المطبخ من رخام إلى ستيل</h3>
           </div>
           <p class="work-desc">إزالة حوض الرخام القديم وتعديل فتحة الرخامة بدقة وتركيب حوض ستيل عملي مقاوم للصدأ والخدش مع عزل الحواف بالكامل لضمان أعلى متانة</p>
-          <div class="work-media" id="slotMedia26">
-            <div class="work-wait">جاري تحميل صور تغيير المغسلة إلى ستيل</div>
-          </div>
-          <a class="work-cta" href="https://wa.me/966598720319?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%88%D8%B1%D8%AD%D9%85%D8%A9%20%D8%A7%D9%84%D9%84%D9%87%20%D8%AD%D9%8A%D8%A7%D9%83%20%D8%A7%D9%84%D9%84%D9%87%20%D9%8A%D8%A7%20%D8%A3%D8%A8%D9%88%20%D9%87%D8%A7%D8%AC%D8%B1%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%B9%D8%AF%D9%8A%D9%84%20%D9%88%D8%B5%D9%8A%D8%A7%D9%86%D8%A9%20%D8%AF%D9%88%D8%A7%D9%84%D9%8A%D8%A8%20%D8%A7%D9%84%D9%85%D8%B7%D8%A7%D8%A8%D8%AE%20%D9%88%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AD%D8%AC%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%AE%D8%B5%D9%85%2037%25%20%D9%88%D8%AA%D8%AB%D8%A8%D9%8A%D8%AA%D9%87%20%D9%84%D9%84%D8%B9%D9%85%D9%84%20%D9%84%D8%A7%D8%AD%D9%82%D8%A7%20%D8%AF%D8%A7%D8%AE%D9%84%20%D8%AC%D8%AF%D8%A9" target="_blank" rel="noopener">اطلب تغيير المغسلة إلى ستيل عبر واتساب ←</a>
+          <a class="work-cta" href="https://wa.me/966598720319?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%88%D8%B1%D8%AD%D9%85%D8%A9%20%D8%A7%D9%84%D9%84%D9%87%20%D8%AD%D9%8A%D8%A7%D9%83%20%D8%A7%D9%84%D9%84%D9%87%20%D9%8A%D8%A7%20%D8%A3%D8%A8%D9%88%20%D9%87%D8%A7%D8%AC%D8%B1%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%BA%D9%8A%D9%8A%D8%B1%20%D9%85%D8%BA%D8%B3%D9%84%D8%A9%20%D8%A7%D9%84%D9%85%D8%B7%D8%A8%D8%AE%20%D9%85%D9%86%20%D8%B1%D8%AE%D8%A7%D9%85%20%D8%A5%D9%84%D9%89%20%D8%B3%D8%AA%D9%8A%D9%84%20%D9%88%D8%AD%D8%AC%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%AE%D8%B5%D9%85%2037%25%20%D8%AF%D8%A7%D8%AE%D9%84%20%D8%AC%D8%AF%D8%A9" target="_blank" rel="noopener">اطلب تغيير المغسلة إلى ستيل عبر واتساب ←</a>
         </article>
 
         <!-- تعديل وتركيب دواليب المطابخ بجدة -->
         <article class="work-card">
+          <div class="work-top"><span class="work-badge badge-mod">تعديل وتركيب</span></div>
+          <div class="work-media" id="slotMedia28">
+            <div class="work-wait">جاري تحميل صور تعديل وتركيب دواليب المطابخ</div>
+          </div>
           <div class="work-head">
             <h3>تعديل وتركيب دواليب المطابخ بجدة</h3>
           </div>
           <p class="work-desc">خدمة متخصصة في تعديل وإعادة تركيب دواليب المطابخ داخل المنازل في جدة بدقة عالية وتنفيذ احترافي نعمل على دواليب المطبخ الموجودة لديك دون تفصيل مطابخ جديدة حيث ننفذ التعديل المطلوب ثم نعيد التركيب بعد التعديل بميزان دقيق وتثبيت قوي كما نقوم بقص وتجهيز الفتحات المناسبة للأجهزة مثل الفرن وغسالة الصحون والثلاجة مع وزن دقيق للأبواب والمفصلات والأدراج لتعمل بسهولة وثبات هدفنا تسليم مطبخ عملي ومتناسق يجمع بين المتانة والشكل الأنيق مع الاستفادة من دواليبك الحالية لتناسب احتياج منزلك</p>
-          <div class="work-media" id="slotMedia28">
-            <div class="work-wait">جاري تحميل صور تعديل وتركيب دواليب المطابخ</div>
-          </div>
-          <a class="work-cta" href="https://wa.me/966598720319?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%88%D8%B1%D8%AD%D9%85%D8%A9%20%D8%A7%D9%84%D9%84%D9%87%20%D8%AD%D9%8A%D8%A7%D9%83%20%D8%A7%D9%84%D9%84%D9%87%20%D9%8A%D8%A7%20%D8%A3%D8%A8%D9%88%20%D9%87%D8%A7%D8%AC%D8%B1%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%B9%D8%AF%D9%8A%D9%84%20%D9%88%D8%B5%D9%8A%D8%A7%D9%86%D8%A9%20%D8%AF%D9%88%D8%A7%D9%84%D9%8A%D8%A8%20%D8%A7%D9%84%D9%85%D8%B7%D8%A7%D8%A8%D8%AE%20%D9%88%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AD%D8%AC%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%AE%D8%B5%D9%85%2037%25%20%D9%88%D8%AA%D8%AB%D8%A8%D9%8A%D8%AA%D9%87%20%D9%84%D9%84%D8%B9%D9%85%D9%84%20%D9%84%D8%A7%D8%AD%D9%82%D8%A7%20%D8%AF%D8%A7%D8%AE%D9%84%20%D8%AC%D8%AF%D8%A9" target="_blank" rel="noopener">اطلب تعديل وتركيب دواليب المطبخ عبر واتساب ←</a>
+          <a class="work-cta" href="https://wa.me/966598720319?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%88%D8%B1%D8%AD%D9%85%D8%A9%20%D8%A7%D9%84%D9%84%D9%87%20%D8%AD%D9%8A%D8%A7%D9%83%20%D8%A7%D9%84%D9%84%D9%87%20%D9%8A%D8%A7%20%D8%A3%D8%A8%D9%88%20%D9%87%D8%A7%D8%AC%D8%B1%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%B9%D8%AF%D9%8A%D9%84%20%D9%88%D8%AA%D8%B1%D9%83%D9%8A%D8%A8%20%D8%AF%D9%88%D8%A7%D9%84%D9%8A%D8%A8%20%D8%A7%D9%84%D9%85%D8%B7%D8%A8%D8%AE%20%D9%88%D8%AD%D8%AC%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%AE%D8%B5%D9%85%2037%25%20%D8%AF%D8%A7%D8%AE%D9%84%20%D8%AC%D8%AF%D8%A9" target="_blank" rel="noopener">اطلب تعديل وتركيب دواليب المطبخ عبر واتساب ←</a>
         </article>
 
       </div>
@@ -774,6 +1197,49 @@
       </div>
     </section>
 
+    <!-- جدول المقارنة بين الصيانة وتفصيل مطبخ جديد -->
+    <section class="card-sec" id="compare">
+      <h2 class="sec-title">لماذا تختار تعديل وصيانة مطبخك بدل تفصيل جديد</h2>
+      <div class="cmp-wrap">
+        <table class="cmp-table">
+          <thead>
+            <tr>
+              <th class="col-label">البند</th>
+              <th class="col-fix">صيانة وتعديل مطبخك</th>
+              <th class="col-new">تفصيل مطبخ جديد</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="td-label">التكلفة</td>
+              <td class="td-fix">توفر جزءا كبيرا من المصاريف</td>
+              <td class="td-new">تكلفة مرتفعة جدا</td>
+            </tr>
+            <tr>
+              <td class="td-label">المدة</td>
+              <td class="td-fix">سريعة وتنجز غالبا في نفس اليوم</td>
+              <td class="td-new">أسابيع طويلة من الانتظار</td>
+            </tr>
+            <tr>
+              <td class="td-label">التكسير</td>
+              <td class="td-fix">بدون تكسير أو تعطيل للمنزل</td>
+              <td class="td-new">فك كامل وفوضى وتعطيل للمطبخ</td>
+            </tr>
+            <tr>
+              <td class="td-label">المظهر</td>
+              <td class="td-fix">يتجدد باللون والإكسسوارات الحديثة</td>
+              <td class="td-new">يتطلب استبدال الهيكل بالكامل</td>
+            </tr>
+            <tr>
+              <td class="td-label">الهيكل</td>
+              <td class="td-fix">تحافظ على دواليبك السليمة وتقويها</td>
+              <td class="td-new">استغناء كامل عن المطبخ القديم</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
     <!-- خدمات الصيانة الإضافية -->
     <section class="card-sec" id="services">
       <h2 class="sec-title">خدمات صيانة وتعديل دواليب المطابخ</h2>
@@ -781,23 +1247,31 @@
         <article class="srv-item">
           <h3>صيانة وتقوية المطابخ الألمنيوم والخشب</h3>
           <p>تثبيت الدواليب العلوية والسفلية المتهالكة وتبديل الألواح التالفة والمقابض والأرجل وتجديد الواجهات</p>
-          <a href="https://wa.me/966598720319?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%88%D8%B1%D8%AD%D9%85%D8%A9%20%D8%A7%D9%84%D9%84%D9%87%20%D8%AD%D9%8A%D8%A7%D9%83%20%D8%A7%D9%84%D9%84%D9%87%20%D9%8A%D8%A7%20%D8%A3%D8%A8%D9%88%20%D9%87%D8%A7%D8%AC%D8%B1%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%B9%D8%AF%D9%8A%D9%84%20%D9%88%D8%B5%D9%8A%D8%A7%D9%86%D8%A9%20%D8%AF%D9%88%D8%A7%D9%84%D9%8A%D8%A8%20%D8%A7%D9%84%D9%85%D8%B7%D8%A7%D8%A8%D8%AE%20%D9%88%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AD%D8%AC%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%AE%D8%B5%D9%85%2037%25%20%D9%88%D8%AA%D8%AB%D8%A8%D9%8A%D8%AA%D9%87%20%D9%84%D9%84%D8%B9%D9%85%D9%84%20%D9%84%D8%A7%D8%AD%D9%82%D8%A7%20%D8%AF%D8%A7%D8%AE%D9%84%20%D8%AC%D8%AF%D8%A9" target="_blank" rel="noopener">اطلب الخدمة عبر واتساب ←</a>
+          <a href="https://wa.me/966598720319?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%88%D8%B1%D8%AD%D9%85%D8%A9%20%D8%A7%D9%84%D9%84%D9%87%20%D8%AD%D9%8A%D8%A7%D9%83%20%D8%A7%D9%84%D9%84%D9%87%20%D9%8A%D8%A7%20%D8%A3%D8%A8%D9%88%20%D9%87%D8%A7%D8%AC%D8%B1%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B5%D9%8A%D8%A7%D9%86%D8%A9%20%D9%88%D8%AA%D9%82%D9%88%D9%8A%D8%A9%20%D8%A7%D9%84%D9%85%D8%B7%D8%A7%D8%A8%D8%AE%20%D8%A7%D9%84%D8%A3%D9%84%D9%85%D9%86%D9%8A%D9%88%D9%85%20%D9%88%D8%A7%D9%84%D8%AE%D8%B4%D8%A8%20%D9%88%D8%AD%D8%AC%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%AE%D8%B5%D9%85%2037%25%20%D8%AF%D8%A7%D8%AE%D9%84%20%D8%AC%D8%AF%D8%A9" target="_blank" rel="noopener">اطلب الخدمة عبر واتساب ←</a>
         </article>
         <article class="srv-item">
           <h3>تغيير رخام المطبخ وتجديد الأحواض</h3>
           <p>فك وتركيب رخام المطابخ الصناعي والطبيعي وتبديل أحواض الغسيل والخلطات مع العزل المحكم</p>
-          <a href="https://wa.me/966598720319?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%88%D8%B1%D8%AD%D9%85%D8%A9%20%D8%A7%D9%84%D9%84%D9%87%20%D8%AD%D9%8A%D8%A7%D9%83%20%D8%A7%D9%84%D9%84%D9%87%20%D9%8A%D8%A7%20%D8%A3%D8%A8%D9%88%20%D9%87%D8%A7%D8%AC%D8%B1%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%B9%D8%AF%D9%8A%D9%84%20%D9%88%D8%B5%D9%8A%D8%A7%D9%86%D8%A9%20%D8%AF%D9%88%D8%A7%D9%84%D9%8A%D8%A8%20%D8%A7%D9%84%D9%85%D8%B7%D8%A7%D8%A8%D8%AE%20%D9%88%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AD%D8%AC%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%AE%D8%B5%D9%85%2037%25%20%D9%88%D8%AA%D8%AB%D8%A8%D9%8A%D8%AA%D9%87%20%D9%84%D9%84%D8%B9%D9%85%D9%84%20%D9%84%D8%A7%D8%AD%D9%82%D8%A7%20%D8%AF%D8%A7%D8%AE%D9%84%20%D8%AC%D8%AF%D8%A9" target="_blank" rel="noopener">اطلب الخدمة عبر واتساب ←</a>
+          <a href="https://wa.me/966598720319?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%88%D8%B1%D8%AD%D9%85%D8%A9%20%D8%A7%D9%84%D9%84%D9%87%20%D8%AD%D9%8A%D8%A7%D9%83%20%D8%A7%D9%84%D9%84%D9%87%20%D9%8A%D8%A7%20%D8%A3%D8%A8%D9%88%20%D9%87%D8%A7%D8%AC%D8%B1%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%BA%D9%8A%D9%8A%D8%B1%20%D8%B1%D8%AE%D8%A7%D9%85%20%D8%A7%D9%84%D9%85%D8%B7%D8%A8%D8%AE%20%D9%88%D8%AA%D8%AC%D8%AF%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A3%D8%AD%D9%88%D8%A7%D8%B6%20%D9%88%D8%AD%D8%AC%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%AE%D8%B5%D9%85%2037%25%20%D8%AF%D8%A7%D8%AE%D9%84%20%D8%AC%D8%AF%D8%A9" target="_blank" rel="noopener">اطلب الخدمة عبر واتساب ←</a>
         </article>
       </div>
     </section>
 
-    <!-- آراء العملاء ثابتة وتتحرك بإصبعك يمينا ويسارا في حلقة دائرية بلا نهاية -->
+    <!-- آراء العملاء بملخص علوي وثلاث بطاقات واضحة وزر عرض المزيد -->
     <section class="card-sec" id="reviews">
       <h2 class="sec-title">آراء عملائنا في جدة</h2>
-      <div class="rev-hint">اسحب التعليقات بإصبعك يمينا ويسارا</div>
-      <div class="rev-viewport" id="revViewport">
-        <div class="rev-track" id="revTrack"></div>
+      <div class="rev-summary">
+        <div>
+          <div class="rev-sum-title">تقييمات عملائنا في جدة</div>
+          <div class="rev-sum-sub">آراء حول دقة الشغل والمواعيد وجودة القطع</div>
+        </div>
+        <div class="rev-sum-stars">
+          <span>★★★★★</span>
+          <small id="revCountLabel">15 رأيا معروضا</small>
+        </div>
       </div>
+      <div class="rev-stack" id="revStack"></div>
+      <button type="button" class="btn-more-rev" id="btnMoreRev">عرض المزيد من التعليقات</button>
     </section>
 
     <!-- الأسئلة الشائعة -->
@@ -805,7 +1279,7 @@
       <h2 class="sec-title">الأسئلة الشائعة</h2>
 
       <div class="faq-item open">
-        <button type="button" class="faq-q">كيف أستفيد من عرض خصم 37% وهل أقدر أحجزه وأشتغل بعدين؟ <span>+</span></button>
+        <button type="button" class="faq-q">كيف أستفيد من عرض خصم 37% وهل أقدر أحجزه وأشتغل بعدين؟ <span>−</span></button>
         <div class="faq-a">تقدر تحجز العرض الآن وتثبت خصم 37% باسمك بمجرد إرسال رسالة على الواتساب وتنفذ الصيانة في أي وقت لاحق يناسبك داخل جدة</div>
       </div>
 
@@ -887,7 +1361,7 @@
     // ==========================================
     // قائمة إضافة الصور والنبذات الجديدة بالرقم فقط
     // مثال عند إضافة صورة رقم 27:
-    // { num: "27", title: "عنوان الخدمة", desc: "النبذة التعريفية" },
+    // { num: "27", badge: "صيانة", title: "عنوان الخدمة", desc: "النبذة التعريفية" },
     // ==========================================
     var extraGalleryItems = [
     ];
@@ -899,6 +1373,81 @@
     document.getElementById('zOut').onclick = function() { zm = Math.max(zm - 0.4, 1); lbImg.style.transform = 'scale(' + zm + ')'; };
     document.getElementById('lbClose').onclick = function() { lb.classList.remove('open'); };
 
+    // المربع التفاعلي لتشخيص عطل المطبخ
+    (function() {
+      var selectedType = 'ألمنيوم';
+      var typeBtns = document.querySelectorAll('#diagTypes .diag-type-btn');
+      var opts = document.querySelectorAll('#diagList .diag-opt');
+      var msgEl = document.getElementById('diagMsg');
+      var countEl = document.getElementById('diagCount');
+      var sendBtn = document.getElementById('diagSendBtn');
+
+      typeBtns.forEach(function(btn) {
+        btn.onclick = function() {
+          typeBtns.forEach(function(b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          selectedType = btn.getAttribute('data-type');
+        };
+      });
+
+      function getSelectedIssues() {
+        var arr = [];
+        opts.forEach(function(lbl) {
+          var cb = lbl.querySelector('input');
+          if (cb && cb.checked) {
+            lbl.classList.add('checked');
+            arr.push(cb.value);
+          } else {
+            lbl.classList.remove('checked');
+          }
+        });
+        return arr;
+      }
+
+      function refreshCount() {
+        var list = getSelectedIssues();
+        if (list.length === 0) {
+          countEl.textContent = 'لم يتم تحديد أي خيار بعد';
+        } else {
+          countEl.textContent = 'تم تحديد ' + list.length + ' من الأعطال المطلوبة';
+          msgEl.classList.remove('show');
+        }
+      }
+
+      opts.forEach(function(lbl) {
+        var cb = lbl.querySelector('input');
+        if (cb) cb.addEventListener('change', refreshCount);
+      });
+
+      sendBtn.onclick = function(e) {
+        var list = getSelectedIssues();
+        if (list.length === 0) {
+          e.preventDefault();
+          msgEl.classList.add('show');
+          return;
+        }
+        msgEl.classList.remove('show');
+        var text = 'السلام عليكم ورحمة الله حياك الله يا أبو هاجر\n'
+          + 'نوع المطبخ: ' + selectedType + '\n'
+          + 'الأعطال المطلوبة:\n- ' + list.join('\n- ') + '\n'
+          + 'أرغب في حجز عرض خصم 37% داخل جدة';
+        sendBtn.href = 'https://wa.me/966598720319?text=' + encodeURIComponent(text);
+      };
+    })();
+
+    // أزرار التبديل بين مطابخ الألمنيوم ومطابخ الخشب
+    document.querySelectorAll('.mat-tab').forEach(function(tab) {
+      tab.onclick = function() {
+        var target = tab.getAttribute('data-mat');
+        document.querySelectorAll('.mat-tab').forEach(function(t) { t.classList.remove('active'); });
+        document.querySelectorAll('.mat-panel').forEach(function(p) { p.classList.remove('active'); });
+        tab.classList.add('active');
+        var panel = document.getElementById('panel-' + target);
+        if (panel) panel.classList.add('active');
+      };
+    });
+
+    // إضافة البطاقات الجديدة من extraGalleryItems بنفس الترتيب الجديد (وسم ثم صورة ثم عنوان ثم نبذة ثم زر)
     (function() {
       var workCardsList = document.getElementById('workCardsList');
       if (workCardsList && extraGalleryItems.length > 0) {
@@ -907,15 +1456,12 @@
           var card = document.createElement('article');
           card.className = 'work-card';
 
-          var head = document.createElement('div');
-          head.className = 'work-head';
-          var h3 = document.createElement('h3');
-          h3.textContent = item.title;
-          head.appendChild(h3);
-
-          var desc = document.createElement('p');
-          desc.className = 'work-desc';
-          desc.textContent = item.desc;
+          var top = document.createElement('div');
+          top.className = 'work-top';
+          var badge = document.createElement('span');
+          badge.className = 'work-badge badge-maint';
+          badge.textContent = item.badge || 'صيانة';
+          top.appendChild(badge);
 
           var media = document.createElement('div');
           media.className = 'work-media';
@@ -928,8 +1474,8 @@
           img.loading = 'lazy';
 
           var hint = document.createElement('span');
-          hint.className = 'zoom-hint';
-          hint.textContent = 'اضغط للتكبير';
+          hint.className = 'zoom-bar';
+          hint.textContent = 'اضغط على الصورة للتكبير';
 
           var baseName = String(item.num).trim();
           if (baseName.indexOf('.') !== -1) {
@@ -953,6 +1499,16 @@
           photo.appendChild(hint);
           media.appendChild(photo);
 
+          var head = document.createElement('div');
+          head.className = 'work-head';
+          var h3 = document.createElement('h3');
+          h3.textContent = item.title;
+          head.appendChild(h3);
+
+          var desc = document.createElement('p');
+          desc.className = 'work-desc';
+          desc.textContent = item.desc;
+
           var cta = document.createElement('a');
           cta.className = 'work-cta';
           cta.href = 'https://wa.me/966598720319?text=' + encodeURIComponent('السلام عليكم ورحمة الله حياك الله يا أبو هاجر أريد الاستفسار عن ' + item.title + ' وحجز عرض خصم 37% داخل جدة');
@@ -960,17 +1516,24 @@
           cta.rel = 'noopener';
           cta.textContent = 'اطلب الخدمة عبر واتساب ←';
 
+          card.appendChild(top);
+          card.appendChild(media);
           card.appendChild(head);
           card.appendChild(desc);
-          card.appendChild(media);
           card.appendChild(cta);
           workCardsList.appendChild(card);
         });
       }
     })();
 
+    // الأسئلة الشائعة مع تبديل علامة الزائد والناقص
     document.querySelectorAll('.faq-q').forEach(function(b) {
-      b.onclick = function() { b.parentElement.classList.toggle('open'); };
+      b.onclick = function() {
+        var item = b.parentElement;
+        var isOpen = item.classList.toggle('open');
+        var sign = b.querySelector('span');
+        if (sign) sign.textContent = isOpen ? '−' : '+';
+      };
     });
 
     // حساب العداد التنازلي اليومي حتى الساعة 11:59:59 مساء بتوقيت السعودية والتجديد التلقائي عند منتصف الليل
@@ -988,70 +1551,60 @@
     updateOfferTimer();
     setInterval(updateOfferTimer, 1000);
 
-    // 15 تعليق طبيعي بدون أحياء مع صور رجال طبيعيين وصور ورود وأزهار للأسماء النسائية
-    var flower1 = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#ecfdf5"/><circle cx="50" cy="30" r="16" fill="#f43f5e"/><circle cx="70" cy="46" r="16" fill="#fb7185"/><circle cx="62" cy="68" r="16" fill="#e11d48"/><circle cx="38" cy="68" r="16" fill="#fb7185"/><circle cx="30" cy="46" r="16" fill="#f43f5e"/><circle cx="50" cy="50" r="12" fill="#f59e0b"/></svg>');
-    var flower2 = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#fffbeb"/><circle cx="50" cy="28" r="15" fill="#d97706"/><circle cx="71" cy="45" r="15" fill="#f59e0b"/><circle cx="63" cy="69" r="15" fill="#fbbf24"/><circle cx="37" cy="69" r="15" fill="#f59e0b"/><circle cx="29" cy="45" r="15" fill="#d97706"/><circle cx="50" cy="50" r="11" fill="#064e3b"/></svg>');
-    var flower3 = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#fdf2f8"/><circle cx="50" cy="29" r="16" fill="#db2777"/><circle cx="70" cy="46" r="16" fill="#f472b6"/><circle cx="62" cy="68" r="16" fill="#be185d"/><circle cx="38" cy="68" r="16" fill="#f472b6"/><circle cx="30" cy="46" r="16" fill="#db2777"/><circle cx="50" cy="50" r="11" fill="#fde047"/></svg>');
-    var flower4 = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#f0fdf4"/><circle cx="50" cy="29" r="15" fill="#8b5cf6"/><circle cx="70" cy="46" r="15" fill="#a78bfa"/><circle cx="62" cy="68" r="15" fill="#7c3aed"/><circle cx="38" cy="68" r="15" fill="#a78bfa"/><circle cx="30" cy="46" r="15" fill="#8b5cf6"/><circle cx="50" cy="50" r="11" fill="#f59e0b"/></svg>');
-
+    // 15 تعليق بأسماء عربية طبيعية وصور دائرية موحدة تحمل الحرف المميز لكل اسم مع عرض 3 تعليقات وزر عرض المزيد
     var reviews = [
-      { n: "أبو عبدالله الحربي", img: "https://randomuser.me/api/portraits/men/11.jpg", t: "حجزت العرض في الواتساب وبعدها بأيام حضر الفني وعدل وزنية الأبواب الساقطة والمفصلات شغل نظيف ومرتب" },
-      { n: "أم نايف", img: flower1, t: "ما شاء الله شغلهم دقيق جدا في قص مكان غسالة الصحون وتعديل الدواليب بدون أي تلف في الرخام" },
-      { n: "Michael Johnson", img: "https://randomuser.me/api/portraits/men/32.jpg", t: "تواصلت معهم لحجز الخصم وجاء الفني في الموعد وغير سحابات الأدراج والمفصلات ورجع المطبخ كأنه جديد" },
-      { n: "أم فيصل", img: flower2, t: "أبواب المطبخ عندي كانت طايحة وتحتك ببعض وبعد ما ركبوا المفصلات الهيدروليك صارت تقفل بهدوء تام" },
-      { n: "خالد الزهراني", img: "https://randomuser.me/api/portraits/men/22.jpg", t: "إتقان عالي في وزنية أبواب الدواليب الخشب والألمنيوم أنصح بالتعامل معهم لأي صيانة مطابخ في جدة" },
-      { n: "David Miller", img: "https://randomuser.me/api/portraits/men/45.jpg", t: "خدمة ممتازة وسرعة في الإنجاز ثبتوا الدواليب العلوية وغيروا المفصلات التالفة بسعر جدا مناسب" },
-      { n: "سعد القحطاني", img: "https://randomuser.me/api/portraits/men/52.jpg", t: "الدواليب الألمنيوم عندي كانت أدراجها عالقة وبعد تغيير السحابات صارت تفتح وتقفل بسلاسة" },
-      { n: "أم فهد الغامدي", img: flower3, t: "حجزت العرض على الواتساب قبل ما أفضى ولما تواصلت معهم حضروا بنفس اليوم والتزموا بالخصم كامل" },
-      { n: "James Brown", img: "https://randomuser.me/api/portraits/men/64.jpg", t: "فني فاهم شغله عدل لي دولاب الفرن وركب سحابات رمان أصلية للأدراج والتزام تام بالمواعيد" },
-      { n: "أبو ريان المالكي", img: "https://randomuser.me/api/portraits/men/75.jpg", t: "بدلنا جميع المفصلات القديمة بمفصلات هيدروليك وبستم واختفى صوت قفل الأبواب نهائيا" },
-      { n: "ماجد السلمي", img: "https://randomuser.me/api/portraits/men/83.jpg", t: "أمانة في الشغل ما غير إلا القطع التالفة فقط ووزن باقي الأبواب والأدراج ورجع المطبخ متماسك" },
-      { n: "أم تركي العتيبي", img: flower4, t: "تغيير المقابض والأرجل وتقوية الدواليب السفلية أعطى المطبخ شكل جديد بتكلفة بسيطة الله يبارك لهم" },
-      { n: "عبدالرحمن الشهري", img: "https://randomuser.me/api/portraits/men/18.jpg", t: "سرعة في الاستجابة ودقة في وزنية زوايا الأبواب وإغلاقها بإحكام من أفضل فنيي صيانة المطابخ" },
-      { n: "طلال الجهني", img: "https://randomuser.me/api/portraits/men/29.jpg", t: "إصلاح سحابات الأدراج الكبيرة وتدعيمها تتحمل الأوزان الثقيلة الآن بدون أي ميلان أو تعليق" },
-      { n: "أبو نايف الدوسري", img: "https://randomuser.me/api/portraits/men/41.jpg", t: "تعامل راقي وشغل متقن في تغيير رخام المطبخ وحوض الغسيل وصيانة المفصلات يستحقون كل التقدير" }
+      { n: "أبو عبدالله الحربي", i: "ع", c: "#0f4c5c", t: "حجزت العرض في الواتساب وبعدها بأيام حضر الفني وعدل وزنية الأبواب الساقطة والمفصلات شغل نظيف ومرتب" },
+      { n: "أم نايف", i: "ن", c: "#9d174d", t: "ما شاء الله شغلهم دقيق جدا في قص مكان غسالة الصحون وتعديل الدواليب بدون أي تلف في الرخام" },
+      { n: "فهد العنزي", i: "ف", c: "#1e3a8a", t: "تواصلت معهم لحجز الخصم وجاء الفني في الموعد وغير سحابات الأدراج والمفصلات ورجع المطبخ كأنه جديد" },
+      { n: "أم فيصل", i: "ف", c: "#047857", t: "أبواب المطبخ عندي كانت طايحة وتحتك ببعض وبعد ما ركبوا المفصلات الهيدروليك صارت تقفل بهدوء تام" },
+      { n: "خالد الزهراني", i: "خ", c: "#115e59", t: "إتقان عالي في وزنية أبواب الدواليب الخشب والألمنيوم أنصح بالتعامل معهم لأي صيانة مطابخ في جدة" },
+      { n: "بدر المطيري", i: "ب", c: "#1e40af", t: "خدمة ممتازة وسرعة في الإنجاز ثبتوا الدواليب العلوية وغيروا المفصلات التالفة بسعر جدا مناسب" },
+      { n: "سعد القحطاني", i: "س", c: "#0369a1", t: "الدواليب الألمنيوم عندي كانت أدراجها عالقة وبعد تغيير السحابات صارت تفتح وتقفل بسلاسة" },
+      { n: "أم فهد الغامدي", i: "غ", c: "#b45309", t: "حجزت العرض على الواتساب قبل ما أفضى ولما تواصلت معهم حضروا بنفس اليوم والتزموا بالخصم كامل" },
+      { n: "سالم البقمي", i: "س", c: "#083344", t: "فني فاهم شغله عدل لي دولاب الفرن وركب سحابات رمان أصلية للأدراج والتزام تام بالمواعيد" },
+      { n: "أبو ريان المالكي", i: "ر", c: "#172554", t: "بدلنا جميع المفصلات القديمة بمفصلات هيدروليك وبستم واختفى صوت قفل الأبواب نهائيا" },
+      { n: "ماجد السلمي", i: "م", c: "#0f766e", t: "أمانة في الشغل ما غير إلا القطع التالفة فقط ووزن باقي الأبواب والأدراج ورجع المطبخ متماسك" },
+      { n: "أم تركي العتيبي", i: "ت", c: "#7e22ce", t: "تغيير المقابض والأرجل وتقوية الدواليب السفلية أعطى المطبخ شكل جديد بتكلفة بسيطة الله يبارك لهم" },
+      { n: "عبدالرحمن الشهري", i: "ش", c: "#155e75", t: "سرعة في الاستجابة ودقة في وزنية زوايا الأبواب وإغلاقها بإحكام من أفضل فنيي صيانة المطابخ" },
+      { n: "طلال الجهني", i: "ط", c: "#1d4ed8", t: "إصلاح سحابات الأدراج الكبيرة وتدعيمها تتحمل الأوزان الثقيلة الآن بدون أي ميلان أو تعليق" },
+      { n: "أبو نايف الدوسري", i: "د", c: "#0c4a6e", t: "تعامل راقي وشغل متقن في تغيير رخام المطبخ وحوض الغسيل وصيانة المفصلات يستحقون كل التقدير" }
     ];
 
-    // التعليقات واقفة تماما وتتحرك فقط عند السحب بالإصبع يمينا ويسارا في حلقة دائرية بلا نهاية
-    var revViewport = document.getElementById('revViewport');
-    var revTrack = document.getElementById('revTrack');
-    var tripleReviews = reviews.concat(reviews).concat(reviews);
-    tripleReviews.forEach(function(r) {
-      var el = document.createElement('div');
-      el.className = 'rev-card';
-      el.innerHTML =
-        '<div class="rev-head">' +
-          '<img class="rev-av" src="' + r.img + '" alt="' + r.n + '" loading="lazy">' +
-          '<div><span class="rev-name">' + r.n + '</span><span class="rev-stars">★★★★★</span></div>' +
-        '</div>' +
-        '<p class="rev-txt">' + r.t + '</p>';
-      revTrack.appendChild(el);
-    });
+    (function() {
+      var revStack = document.getElementById('revStack');
+      var btnMore = document.getElementById('btnMoreRev');
+      var countLabel = document.getElementById('revCountLabel');
+      var visibleCount = 3;
+      var expanded = false;
 
-    var isWrapping = false;
-    function centerReviews() {
-      var unit = revTrack.scrollWidth / 3;
-      if (unit > 0) revViewport.scrollLeft = unit;
-    }
+      if (countLabel) countLabel.textContent = reviews.length + ' رأيا موثقا';
 
-    function wrapInfiniteScroll() {
-      if (isWrapping) return;
-      var unit = revTrack.scrollWidth / 3;
-      if (unit <= 0) return;
-      if (revViewport.scrollLeft <= 12) {
-        isWrapping = true;
-        revViewport.scrollLeft += unit;
-        isWrapping = false;
-      } else if (revViewport.scrollLeft >= unit * 2 - 12) {
-        isWrapping = true;
-        revViewport.scrollLeft -= unit;
-        isWrapping = false;
+      reviews.forEach(function(r, idx) {
+        var el = document.createElement('div');
+        el.className = idx >= visibleCount ? 'rev-card rev-hidden' : 'rev-card';
+        el.innerHTML =
+          '<div class="rev-head">' +
+            '<div class="rev-av" style="background:' + r.c + ';">' + r.i + '</div>' +
+            '<div><span class="rev-name">' + r.n + '</span><span class="rev-stars">★★★★★</span></div>' +
+          '</div>' +
+          '<p class="rev-txt">' + r.t + '</p>';
+        revStack.appendChild(el);
+      });
+
+      if (btnMore) {
+        btnMore.onclick = function() {
+          expanded = !expanded;
+          var cards = revStack.querySelectorAll('.rev-card');
+          cards.forEach(function(card, idx) {
+            if (idx >= visibleCount) {
+              card.classList.toggle('rev-hidden', !expanded);
+            }
+          });
+          btnMore.textContent = expanded ? 'عرض تعليقات أقل' : 'عرض المزيد من التعليقات (' + (reviews.length - visibleCount) + ')';
+        };
+        btnMore.textContent = 'عرض المزيد من التعليقات (' + (reviews.length - visibleCount) + ')';
       }
-    }
-
-    setTimeout(centerReviews, 80);
-    window.addEventListener('load', centerReviews);
-    revViewport.addEventListener('scroll', wrapInfiniteScroll, { passive: true });
+    })();
 
     // توزيع صور المستودع تلقائيا على الأقسام الثمانية حسب رقم الصورة في الخلفية
     (function() {
@@ -1074,11 +1627,17 @@
             var box = document.getElementById('slotMedia' + slot);
             if (!box) return;
             box.innerHTML = "";
-            if (matched.length > 1) box.classList.add('multi');
+            if (matched.length > 1) {
+              box.classList.add('multi');
+              var swipeEl = document.createElement('div');
+              swipeEl.className = 'swipe-hint';
+              swipeEl.textContent = 'اسحب يمينا ويسارا لمشاهدة باقي الصور (' + matched.length + ')';
+              box.parentNode.insertBefore(swipeEl, box.nextSibling);
+            }
             matched.forEach(function(im) {
               var item = document.createElement('div');
               item.className = 'work-photo';
-              item.innerHTML = '<img src="' + im.download_url + '" alt="صيانة مطابخ بجدة" loading="lazy"><span class="zoom-hint">اضغط للتكبير</span>';
+              item.innerHTML = '<img src="' + im.download_url + '" alt="صيانة مطابخ بجدة" loading="lazy"><span class="zoom-bar">اضغط على الصورة للتكبير</span>';
               item.onclick = function() { openLb(im.download_url); };
               box.appendChild(item);
             });
