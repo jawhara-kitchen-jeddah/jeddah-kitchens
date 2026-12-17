@@ -704,101 +704,65 @@
       color: var(--navy-800);
     }
 
-    /* قسم الآراء الجديد بملخص علوي وزر عرض المزيد وأسماء عربية موحدة */
-    .rev-summary {
-      background: linear-gradient(135deg, var(--teal-950), var(--teal-900));
-      color: #ffffff;
-      border-radius: 13px;
-      padding: 13px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 13px;
-    }
-    .rev-sum-title {
-      font-size: 0.96rem;
-      font-weight: 900;
-      color: var(--gold-300);
-    }
-    .rev-sum-sub {
+    /* التعليقات ثابتة وتتحرك بإصبعك يمينا ويسارا في حلقة دائرية بلا نهاية */
+    .rev-hint {
       font-size: 0.78rem;
-      color: #e2e8f0;
-      font-weight: 700;
-    }
-    .rev-sum-stars {
-      text-align: left;
-      flex-shrink: 0;
-    }
-    .rev-sum-stars span {
-      display: block;
-      color: var(--gold-400);
-      font-size: 1rem;
-      letter-spacing: 1px;
-    }
-    .rev-sum-stars small {
-      display: block;
-      font-size: 0.74rem;
-      color: #cbd5e1;
       font-weight: 800;
+      color: var(--mut);
+      margin-bottom: 10px;
     }
-    .rev-stack {
+    .rev-viewport {
+      direction: ltr;
+      overflow-x: auto;
+      width: 100%;
+      padding: 2px 0 6px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      -webkit-overflow-scrolling: touch;
+      cursor: grab;
+      scroll-behavior: auto;
+    }
+    .rev-viewport::-webkit-scrollbar {
+      display: none;
+    }
+    .rev-track {
       display: flex;
-      flex-direction: column;
-      gap: 10px;
+      gap: 12px;
+      width: max-content;
     }
     .rev-card {
+      direction: rtl;
+      width: 268px;
       background: var(--bg);
       border: 1px solid var(--line);
       border-radius: 13px;
       padding: 13px;
-    }
-    .rev-card.rev-hidden {
-      display: none;
+      flex-shrink: 0;
+      user-select: none;
     }
     .rev-head {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       margin-bottom: 7px;
     }
     .rev-av {
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
+      object-fit: cover;
       flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #ffffff;
-      font-size: 1.02rem;
-      font-weight: 900;
-      border: 2px solid #ffffff;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14);
+      border: 2px solid var(--teal-800);
+      background: #ffffff;
     }
     .rev-name {
       font-size: 0.9rem;
       font-weight: 900;
       color: var(--teal-900);
       display: block;
-      line-height: 1.3;
     }
     .rev-stars { color: #eab308; font-size: 0.82rem; }
     .rev-txt { font-size: 0.84rem; color: var(--mut); line-height: 1.6; }
-    .btn-more-rev {
-      display: block;
-      width: 100%;
-      margin-top: 12px;
-      background: #ffffff;
-      border: 1.5px solid var(--teal-900);
-      color: var(--teal-900);
-      border-radius: 11px;
-      padding: 10px 14px;
-      font-size: 0.88rem;
-      font-weight: 900;
-      cursor: pointer;
-      font-family: inherit;
-    }
 
     /* الأسئلة الشائعة */
     .faq-item {
@@ -1257,21 +1221,13 @@
       </div>
     </section>
 
-    <!-- آراء العملاء بملخص علوي وثلاث بطاقات واضحة وزر عرض المزيد -->
+    <!-- آراء العملاء ثابتة وتتحرك بإصبعك يمينا ويسارا في حلقة دائرية بلا نهاية -->
     <section class="card-sec" id="reviews">
       <h2 class="sec-title">آراء عملائنا في جدة</h2>
-      <div class="rev-summary">
-        <div>
-          <div class="rev-sum-title">تقييمات عملائنا في جدة</div>
-          <div class="rev-sum-sub">آراء حول دقة الشغل والمواعيد وجودة القطع</div>
-        </div>
-        <div class="rev-sum-stars">
-          <span>★★★★★</span>
-          <small id="revCountLabel">15 رأيا معروضا</small>
-        </div>
+      <div class="rev-hint">اسحب التعليقات بإصبعك يمينا ويسارا</div>
+      <div class="rev-viewport" id="revViewport">
+        <div class="rev-track" id="revTrack"></div>
       </div>
-      <div class="rev-stack" id="revStack"></div>
-      <button type="button" class="btn-more-rev" id="btnMoreRev">عرض المزيد من التعليقات</button>
     </section>
 
     <!-- الأسئلة الشائعة -->
@@ -1551,60 +1507,70 @@
     updateOfferTimer();
     setInterval(updateOfferTimer, 1000);
 
-    // 15 تعليق بأسماء عربية طبيعية وصور دائرية موحدة تحمل الحرف المميز لكل اسم مع عرض 3 تعليقات وزر عرض المزيد
+    // 15 تعليق طبيعي بدون أحياء مع صور رجال طبيعيين وصور ورود وأزهار للأسماء النسائية
+    var flower1 = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#ecfdf5"/><circle cx="50" cy="30" r="16" fill="#f43f5e"/><circle cx="70" cy="46" r="16" fill="#fb7185"/><circle cx="62" cy="68" r="16" fill="#e11d48"/><circle cx="38" cy="68" r="16" fill="#fb7185"/><circle cx="30" cy="46" r="16" fill="#f43f5e"/><circle cx="50" cy="50" r="12" fill="#f59e0b"/></svg>');
+    var flower2 = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#fffbeb"/><circle cx="50" cy="28" r="15" fill="#d97706"/><circle cx="71" cy="45" r="15" fill="#f59e0b"/><circle cx="63" cy="69" r="15" fill="#fbbf24"/><circle cx="37" cy="69" r="15" fill="#f59e0b"/><circle cx="29" cy="45" r="15" fill="#d97706"/><circle cx="50" cy="50" r="11" fill="#064e3b"/></svg>');
+    var flower3 = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#fdf2f8"/><circle cx="50" cy="29" r="16" fill="#db2777"/><circle cx="70" cy="46" r="16" fill="#f472b6"/><circle cx="62" cy="68" r="16" fill="#be185d"/><circle cx="38" cy="68" r="16" fill="#f472b6"/><circle cx="30" cy="46" r="16" fill="#db2777"/><circle cx="50" cy="50" r="11" fill="#fde047"/></svg>');
+    var flower4 = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#f0fdf4"/><circle cx="50" cy="29" r="15" fill="#8b5cf6"/><circle cx="70" cy="46" r="15" fill="#a78bfa"/><circle cx="62" cy="68" r="15" fill="#7c3aed"/><circle cx="38" cy="68" r="15" fill="#a78bfa"/><circle cx="30" cy="46" r="15" fill="#8b5cf6"/><circle cx="50" cy="50" r="11" fill="#f59e0b"/></svg>');
+
     var reviews = [
-      { n: "أبو عبدالله الحربي", i: "ع", c: "#0f4c5c", t: "حجزت العرض في الواتساب وبعدها بأيام حضر الفني وعدل وزنية الأبواب الساقطة والمفصلات شغل نظيف ومرتب" },
-      { n: "أم نايف", i: "ن", c: "#9d174d", t: "ما شاء الله شغلهم دقيق جدا في قص مكان غسالة الصحون وتعديل الدواليب بدون أي تلف في الرخام" },
-      { n: "فهد العنزي", i: "ف", c: "#1e3a8a", t: "تواصلت معهم لحجز الخصم وجاء الفني في الموعد وغير سحابات الأدراج والمفصلات ورجع المطبخ كأنه جديد" },
-      { n: "أم فيصل", i: "ف", c: "#047857", t: "أبواب المطبخ عندي كانت طايحة وتحتك ببعض وبعد ما ركبوا المفصلات الهيدروليك صارت تقفل بهدوء تام" },
-      { n: "خالد الزهراني", i: "خ", c: "#115e59", t: "إتقان عالي في وزنية أبواب الدواليب الخشب والألمنيوم أنصح بالتعامل معهم لأي صيانة مطابخ في جدة" },
-      { n: "بدر المطيري", i: "ب", c: "#1e40af", t: "خدمة ممتازة وسرعة في الإنجاز ثبتوا الدواليب العلوية وغيروا المفصلات التالفة بسعر جدا مناسب" },
-      { n: "سعد القحطاني", i: "س", c: "#0369a1", t: "الدواليب الألمنيوم عندي كانت أدراجها عالقة وبعد تغيير السحابات صارت تفتح وتقفل بسلاسة" },
-      { n: "أم فهد الغامدي", i: "غ", c: "#b45309", t: "حجزت العرض على الواتساب قبل ما أفضى ولما تواصلت معهم حضروا بنفس اليوم والتزموا بالخصم كامل" },
-      { n: "سالم البقمي", i: "س", c: "#083344", t: "فني فاهم شغله عدل لي دولاب الفرن وركب سحابات رمان أصلية للأدراج والتزام تام بالمواعيد" },
-      { n: "أبو ريان المالكي", i: "ر", c: "#172554", t: "بدلنا جميع المفصلات القديمة بمفصلات هيدروليك وبستم واختفى صوت قفل الأبواب نهائيا" },
-      { n: "ماجد السلمي", i: "م", c: "#0f766e", t: "أمانة في الشغل ما غير إلا القطع التالفة فقط ووزن باقي الأبواب والأدراج ورجع المطبخ متماسك" },
-      { n: "أم تركي العتيبي", i: "ت", c: "#7e22ce", t: "تغيير المقابض والأرجل وتقوية الدواليب السفلية أعطى المطبخ شكل جديد بتكلفة بسيطة الله يبارك لهم" },
-      { n: "عبدالرحمن الشهري", i: "ش", c: "#155e75", t: "سرعة في الاستجابة ودقة في وزنية زوايا الأبواب وإغلاقها بإحكام من أفضل فنيي صيانة المطابخ" },
-      { n: "طلال الجهني", i: "ط", c: "#1d4ed8", t: "إصلاح سحابات الأدراج الكبيرة وتدعيمها تتحمل الأوزان الثقيلة الآن بدون أي ميلان أو تعليق" },
-      { n: "أبو نايف الدوسري", i: "د", c: "#0c4a6e", t: "تعامل راقي وشغل متقن في تغيير رخام المطبخ وحوض الغسيل وصيانة المفصلات يستحقون كل التقدير" }
+      { n: "أبو عبدالله الحربي", img: "https://randomuser.me/api/portraits/men/11.jpg", t: "حجزت العرض في الواتساب وبعدها بأيام حضر الفني وعدل وزنية الأبواب الساقطة والمفصلات شغل نظيف ومرتب" },
+      { n: "أم نايف", img: flower1, t: "ما شاء الله شغلهم دقيق جدا في قص مكان غسالة الصحون وتعديل الدواليب بدون أي تلف في الرخام" },
+      { n: "Michael Johnson", img: "https://randomuser.me/api/portraits/men/32.jpg", t: "تواصلت معهم لحجز الخصم وجاء الفني في الموعد وغير سحابات الأدراج والمفصلات ورجع المطبخ كأنه جديد" },
+      { n: "أم فيصل", img: flower2, t: "أبواب المطبخ عندي كانت طايحة وتحتك ببعض وبعد ما ركبوا المفصلات الهيدروليك صارت تقفل بهدوء تام" },
+      { n: "خالد الزهراني", img: "https://randomuser.me/api/portraits/men/22.jpg", t: "إتقان عالي في وزنية أبواب الدواليب الخشب والألمنيوم أنصح بالتعامل معهم لأي صيانة مطابخ في جدة" },
+      { n: "David Miller", img: "https://randomuser.me/api/portraits/men/45.jpg", t: "خدمة ممتازة وسرعة في الإنجاز ثبتوا الدواليب العلوية وغيروا المفصلات التالفة بسعر جدا مناسب" },
+      { n: "سعد القحطاني", img: "https://randomuser.me/api/portraits/men/52.jpg", t: "الدواليب الألمنيوم عندي كانت أدراجها عالقة وبعد تغيير السحابات صارت تفتح وتقفل بسلاسة" },
+      { n: "أم فهد الغامدي", img: flower3, t: "حجزت العرض على الواتساب قبل ما أفضى ولما تواصلت معهم حضروا بنفس اليوم والتزموا بالخصم كامل" },
+      { n: "James Brown", img: "https://randomuser.me/api/portraits/men/64.jpg", t: "فني فاهم شغله عدل لي دولاب الفرن وركب سحابات رمان أصلية للأدراج والتزام تام بالمواعيد" },
+      { n: "أبو ريان المالكي", img: "https://randomuser.me/api/portraits/men/75.jpg", t: "بدلنا جميع المفصلات القديمة بمفصلات هيدروليك وبستم واختفى صوت قفل الأبواب نهائيا" },
+      { n: "ماجد السلمي", img: "https://randomuser.me/api/portraits/men/83.jpg", t: "أمانة في الشغل ما غير إلا القطع التالفة فقط ووزن باقي الأبواب والأدراج ورجع المطبخ متماسك" },
+      { n: "أم تركي العتيبي", img: flower4, t: "تغيير المقابض والأرجل وتقوية الدواليب السفلية أعطى المطبخ شكل جديد بتكلفة بسيطة الله يبارك لهم" },
+      { n: "عبدالرحمن الشهري", img: "https://randomuser.me/api/portraits/men/18.jpg", t: "سرعة في الاستجابة ودقة في وزنية زوايا الأبواب وإغلاقها بإحكام من أفضل فنيي صيانة المطابخ" },
+      { n: "طلال الجهني", img: "https://randomuser.me/api/portraits/men/29.jpg", t: "إصلاح سحابات الأدراج الكبيرة وتدعيمها تتحمل الأوزان الثقيلة الآن بدون أي ميلان أو تعليق" },
+      { n: "أبو نايف الدوسري", img: "https://randomuser.me/api/portraits/men/41.jpg", t: "تعامل راقي وشغل متقن في تغيير رخام المطبخ وحوض الغسيل وصيانة المفصلات يستحقون كل التقدير" }
     ];
 
-    (function() {
-      var revStack = document.getElementById('revStack');
-      var btnMore = document.getElementById('btnMoreRev');
-      var countLabel = document.getElementById('revCountLabel');
-      var visibleCount = 3;
-      var expanded = false;
+    // التعليقات واقفة تماما وتتحرك فقط عند السحب بالإصبع يمينا ويسارا في حلقة دائرية بلا نهاية
+    var revViewport = document.getElementById('revViewport');
+    var revTrack = document.getElementById('revTrack');
+    var tripleReviews = reviews.concat(reviews).concat(reviews);
+    tripleReviews.forEach(function(r) {
+      var el = document.createElement('div');
+      el.className = 'rev-card';
+      el.innerHTML =
+        '<div class="rev-head">' +
+          '<img class="rev-av" src="' + r.img + '" alt="' + r.n + '" loading="lazy">' +
+          '<div><span class="rev-name">' + r.n + '</span><span class="rev-stars">★★★★★</span></div>' +
+        '</div>' +
+        '<p class="rev-txt">' + r.t + '</p>';
+      revTrack.appendChild(el);
+    });
 
-      if (countLabel) countLabel.textContent = reviews.length + ' رأيا موثقا';
+    var isWrapping = false;
+    function centerReviews() {
+      var unit = revTrack.scrollWidth / 3;
+      if (unit > 0) revViewport.scrollLeft = unit;
+    }
 
-      reviews.forEach(function(r, idx) {
-        var el = document.createElement('div');
-        el.className = idx >= visibleCount ? 'rev-card rev-hidden' : 'rev-card';
-        el.innerHTML =
-          '<div class="rev-head">' +
-            '<div class="rev-av" style="background:' + r.c + ';">' + r.i + '</div>' +
-            '<div><span class="rev-name">' + r.n + '</span><span class="rev-stars">★★★★★</span></div>' +
-          '</div>' +
-          '<p class="rev-txt">' + r.t + '</p>';
-        revStack.appendChild(el);
-      });
-
-      if (btnMore) {
-        btnMore.onclick = function() {
-          expanded = !expanded;
-          var cards = revStack.querySelectorAll('.rev-card');
-          cards.forEach(function(card, idx) {
-            if (idx >= visibleCount) {
-              card.classList.toggle('rev-hidden', !expanded);
-            }
-          });
-          btnMore.textContent = expanded ? 'عرض تعليقات أقل' : 'عرض المزيد من التعليقات (' + (reviews.length - visibleCount) + ')';
-        };
-        btnMore.textContent = 'عرض المزيد من التعليقات (' + (reviews.length - visibleCount) + ')';
+    function wrapInfiniteScroll() {
+      if (isWrapping) return;
+      var unit = revTrack.scrollWidth / 3;
+      if (unit <= 0) return;
+      if (revViewport.scrollLeft <= 12) {
+        isWrapping = true;
+        revViewport.scrollLeft += unit;
+        isWrapping = false;
+      } else if (revViewport.scrollLeft >= unit * 2 - 12) {
+        isWrapping = true;
+        revViewport.scrollLeft -= unit;
+        isWrapping = false;
       }
-    })();
+    }
+
+    setTimeout(centerReviews, 80);
+    window.addEventListener('load', centerReviews);
+    revViewport.addEventListener('scroll', wrapInfiniteScroll, { passive: true });
 
     // توزيع صور المستودع تلقائيا على الأقسام الثمانية حسب رقم الصورة في الخلفية
     (function() {
