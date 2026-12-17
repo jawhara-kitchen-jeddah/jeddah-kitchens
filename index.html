@@ -764,7 +764,7 @@
     .rev-stars { color: #eab308; font-size: 0.82rem; }
     .rev-txt { font-size: 0.84rem; color: var(--mut); line-height: 1.6; }
 
-    /* الأسئلة الشائعة */
+    /* الأسئلة الشائعة ظاهرة بالكامل بدون علامة زائد أو ناقص */
     .faq-item {
       background: var(--bg);
       border: 1px solid var(--line);
@@ -773,28 +773,20 @@
     }
     .faq-q {
       width: 100%;
-      background: none;
-      border: none;
-      padding: 13px 14px;
+      padding: 13px 14px 5px;
       text-align: right;
       font-size: 0.9rem;
       font-weight: 900;
       color: var(--teal-900);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      cursor: pointer;
-      font-family: inherit;
+      line-height: 1.5;
     }
     .faq-a {
-      display: none;
+      display: block;
       padding: 0 14px 13px;
       font-size: 0.85rem;
       color: var(--mut);
       line-height: 1.65;
     }
-    .faq-item.open .faq-a { display: block; }
 
     /* التذييل */
     footer {
@@ -1230,42 +1222,42 @@
       </div>
     </section>
 
-    <!-- الأسئلة الشائعة -->
+    <!-- الأسئلة الشائعة ظاهرة بالكامل بدون علامة زائد أو ناقص -->
     <section class="card-sec" id="faq">
       <h2 class="sec-title">الأسئلة الشائعة</h2>
 
-      <div class="faq-item open">
-        <button type="button" class="faq-q">كيف أستفيد من عرض خصم 37% وهل أقدر أحجزه وأشتغل بعدين؟ <span>−</span></button>
+      <div class="faq-item">
+        <h3 class="faq-q">كيف أستفيد من عرض خصم 37% وهل أقدر أحجزه وأشتغل بعدين؟</h3>
         <div class="faq-a">تقدر تحجز العرض الآن وتثبت خصم 37% باسمك بمجرد إرسال رسالة على الواتساب وتنفذ الصيانة في أي وقت لاحق يناسبك داخل جدة</div>
       </div>
 
       <div class="faq-item">
-        <button type="button" class="faq-q">هل ينفع تقصون وتعدلون دولاب المطبخ لتركيب غسالة الصحون؟ <span>+</span></button>
+        <h3 class="faq-q">هل ينفع تقصون وتعدلون دولاب المطبخ لتركيب غسالة الصحون؟</h3>
         <div class="faq-a">نعم نفك الدرف ونعدل هيكل الدولاب ونقص الرخام بالمقاس الدقيق المناسب لغسالة الصحون مع تشطيب الحواف بشكل نظيف ومرتب</div>
       </div>
 
       <div class="faq-item">
-        <button type="button" class="faq-q">هل ينفع نغير مفصلات المطبخ من العادية إلى مفصلات هيدروليك؟ <span>+</span></button>
+        <h3 class="faq-q">هل ينفع نغير مفصلات المطبخ من العادية إلى مفصلات هيدروليك؟</h3>
         <div class="faq-a">نعم نستبدل جميع المفصلات العادية القديمة بمفصلات هيدروليك ناعمة الإغلاق تمنع صوت ارتطام الأبواب وتحافظ على تماسك الدولاب</div>
       </div>
 
       <div class="faq-item">
-        <button type="button" class="faq-q">هل ينفع نغير مفصلات المطبخ من الهيدروليك إلى البستم أو العكس؟ <span>+</span></button>
+        <h3 class="faq-q">هل ينفع نغير مفصلات المطبخ من الهيدروليك إلى البستم أو العكس؟</h3>
         <div class="faq-a">نعم نوفر ونركب مفصلات الهيدروليك ومساعدات البستم لجميع أنواع الأبواب العلوية والسفلية حسب وزن وحجم كل باب</div>
       </div>
 
       <div class="faq-item">
-        <button type="button" class="faq-q">كيف يتم تغيير وإصلاح سحابات الأدراج التالفة؟ <span>+</span></button>
+        <h3 class="faq-q">كيف يتم تغيير وإصلاح سحابات الأدراج التالفة؟</h3>
         <div class="faq-a">نفك الدرج بالكامل ونزيل المجاري القديمة المتآكلة ونركب سحابات رمان جديدة مع ضبط المقاس والوزنية ليعمل الدرج بسلاسة وبدون تعليق</div>
       </div>
 
       <div class="faq-item">
-        <button type="button" class="faq-q">ما هي جودة القطع المستخدمة وهل تتحمل الاستخدام اليومي؟ <span>+</span></button>
+        <h3 class="faq-q">ما هي جودة القطع المستخدمة وهل تتحمل الاستخدام اليومي؟</h3>
         <div class="faq-a">نستخدم مفصلات هيدروليك وبستم وسحابات أدراج أصلية عالية التحمل ومقاومة للرطوبة والصدأ لضمان عمر طويل وأداء ثابت</div>
       </div>
 
       <div class="faq-item">
-        <button type="button" class="faq-q">هل تشمل الصيانة مطابخ الألمنيوم والخشب داخل جدة فقط؟ <span>+</span></button>
+        <h3 class="faq-q">هل تشمل الصيانة مطابخ الألمنيوم والخشب داخل جدة فقط؟</h3>
         <div class="faq-a">نعم نخدم جميع أحياء مدينة جدة فقط وننفذ الصيانة والوزنية لكل من المطابخ الألمنيوم والمطابخ الخشب</div>
       </div>
     </section>
@@ -1481,16 +1473,6 @@
         });
       }
     })();
-
-    // الأسئلة الشائعة مع تبديل علامة الزائد والناقص
-    document.querySelectorAll('.faq-q').forEach(function(b) {
-      b.onclick = function() {
-        var item = b.parentElement;
-        var isOpen = item.classList.toggle('open');
-        var sign = b.querySelector('span');
-        if (sign) sign.textContent = isOpen ? '−' : '+';
-      };
-    });
 
     // حساب العداد التنازلي اليومي حتى الساعة 11:59:59 مساء بتوقيت السعودية والتجديد التلقائي عند منتصف الليل
     function updateOfferTimer() {
