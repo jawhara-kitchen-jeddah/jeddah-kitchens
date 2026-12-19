@@ -918,16 +918,16 @@
   </header>
 
   <main class="wrap">
-    <!-- مربع العرض الخاص باللون الأزرق الكحلي الملكي مع عداد الوقت اليومي -->
+    <!-- مربع العرض الخاص باللون الأزرق الكحلي الملكي مع عداد الوقت حتى الثلاثاء 11:59 مساء -->
     <section class="promo-box" id="offer">
       <div class="spots-badge">
         <span class="spots-dot"></span>
-        <span>باقي عميلان فقط وينتهي خصم 37% اليوم</span>
+        <span>باقي عميلان فقط وينتهي خصم 37%</span>
       </div>
-      <div class="promo-line-1">🔥 الحق عرض اليوم <span>خصم 37%</span> قبل انتهاء الوقت</div>
+      <div class="promo-line-1">🔥 الحق عرض الثلاثاء <span>خصم 37%</span> قبل انتهاء الوقت</div>
       <div class="promo-line-2">
-        احجز خدمتك الآن واستفد من الخصم الحصري لعملاء الموقع اليوم فقط
-        <small>ينتهي العرض اليوم تمام الساعة 11:59 مساءً — اتصل الآن وثبت العرض باسمك قبل إغلاق الحجز</small>
+        احجز خدمتك الآن واستفد من الخصم الحصري لعملاء الموقع
+        <small>ينتهي العرض يوم الثلاثاء تمام الساعة 11:59 مساءً — اتصل الآن وثبت العرض باسمك قبل إغلاق الحجز</small>
       </div>
       <div class="cd-row">
         <div class="cd-cell"><span id="cdH">00</span><small>ساعة</small></div>
@@ -1474,15 +1474,24 @@
       }
     })();
 
-    // حساب العداد التنازلي اليومي حتى الساعة 11:59:59 مساء بتوقيت السعودية والتجديد التلقائي عند منتصف الليل
+    // حساب العداد التنازلي حتى يوم الثلاثاء الساعة 11:59:59 مساء بتوقيت السعودية والتجديد التلقائي أسبوعيا
     function updateOfferTimer() {
       var off = 3 * 3600000;
       var now = new Date(Date.now() + off);
-      var endOfDay = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 23, 59, 59, 999));
+      var day = now.getUTCDay(); // 0=الأحد, 1=الإثنين, 2=الثلاثاء, 3=الأربعاء...
+      var daysToTuesday = (2 - day + 7) % 7;
 
-      var tgt = endOfDay.getTime() - off;
+      var endOfTuesday = new Date(Date.UTC(
+        now.getUTCFullYear(),
+        now.getUTCMonth(),
+        now.getUTCDate() + daysToTuesday,
+        23, 59, 59, 999
+      ));
+
+      var tgt = endOfTuesday.getTime() - off;
       var diff = Math.max(0, tgt - Date.now());
-      document.getElementById('cdH').textContent = String(Math.floor(diff / 3600000)).padStart(2, '0');
+      var totalHours = Math.floor(diff / 3600000);
+      document.getElementById('cdH').textContent = String(totalHours).padStart(2, '0');
       document.getElementById('cdM').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
       document.getElementById('cdS').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
     }
